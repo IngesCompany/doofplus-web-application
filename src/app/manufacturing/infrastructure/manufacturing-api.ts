@@ -155,7 +155,7 @@ export class ManufacturingApi extends BaseApi {
    * @returns Stream with the released batch and its events.
    */
   releaseBatch = (batch: Batch, releasedBy: string, orders: ProductionOrder[]): Observable<BatchWithEvents> =>
-    this.http.post<ProductionBatchResource>(`${this.batchesUrl}/${batch.id}/release`, {releasedBy})
+    this.http.post<ProductionBatchResource>(`${this.batchesUrl}/${batch.id}/distribution-release`, {releasedBy})
       .pipe(map(resource => this.toBatchWithEvents(resource, orders)));
 
   /**
