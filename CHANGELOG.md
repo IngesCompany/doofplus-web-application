@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-11-24
+### Changed
+- Manufacturing: releasing a production batch calls `POST /production-batches/{id}/distribution-release` of the DoofPlus Platform 2.0.0.
+
+
 ## [1.4.0] - 2026-11-15
 ### Added
 - IAM: the invitations and the role profiles come from the DoofPlus Platform (`/invitations` of the organization of the administrator and `/roles`); the permission matrix of each role lives in `iam/domain/model/role-permissions.ts`.
