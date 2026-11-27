@@ -24,6 +24,21 @@ npm start
 - `npm run server` starts the fake API at `http://localhost:3000/api/v1` (data in `server/db.json`). 
 - `npm start` opens the app at `http://localhost:4200/`.
 
+## ☁️ Deployment on AWS Amplify
+
+The repository includes [`amplify.yml`](amplify.yml), so AWS Amplify Hosting builds the app with Node.js 22 and publishes `dist/IngesCompany-Frontend/browser`.
+
+1. In AWS Amplify (region `us-east-1`), create an app, connect GitHub and choose this repository and the `main` branch. Amplify detects `amplify.yml`.
+2. In **Hosting → Environment variables**, add `API_URL` with the HTTPS origin of the RESTful API in Amazon ECS, without path or final slash (for example `https://u20241f733-api.example.com`). Before `ng build`, [`scripts/set-api-url.mjs`](scripts/set-api-url.mjs) writes `${API_URL}/api/v1` into `src/environments/environment.ts`; without `API_URL`, the build keeps the URL of that file.
+3. In **Hosting → Rewrites and redirects**, add the rewrite of the Angular routes, so that reloading a route such as `/qa/deviations` does not answer 404:
+   - Source address: `</^[^.]+$|\.(?!(css|gif|ico|jpg|jpeg|js|json|png|svg|txt|webp|woff|woff2)$)([^.]+$)/>`
+   - Target address: `/index.html`
+   - Type: `200 (Rewrite)`
+4. Copy the Amplify URL (for example `https://main.d123example.amplifyapp.com`) and add it to the allowed origins of the RESTful API (`CORS_ALLOWED_ORIGINS` in the ECS service), so that the browser can call the API.
+5. Save and redeploy whenever `API_URL` changes, because Angular reads it at build time.
+
+To check the URL that a build will use: `API_URL=https://api.example.com node scripts/set-api-url.mjs` (it edits `src/environments/environment.ts`, so restore the file afterwards with `git checkout -- src/environments/environment.ts`).
+
 ## 🔐 Test accounts
 
 Every account uses the password `DoofPlus2026!` and the two-factor code `482106`.
