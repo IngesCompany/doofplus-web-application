@@ -155,7 +155,7 @@ export class ManufacturingApi extends BaseApi {
    * @returns Stream with the released batch and its events.
    */
   releaseBatch = (batch: Batch, releasedBy: string, orders: ProductionOrder[]): Observable<BatchWithEvents> =>
-    this.http.post<ProductionBatchResource>(`${this.batchesUrl}/${batch.id}/distribution-release`, {releasedBy})
+    this.http.post<ProductionBatchResource>(`${this.batchesUrl}/${batch.id}/distribution-releases`, {releasedBy})
       .pipe(map(resource => this.toBatchWithEvents(resource, orders)));
 
   /**
@@ -177,7 +177,7 @@ export class ManufacturingApi extends BaseApi {
    * @returns Stream with the lot after the inspection.
    */
   requestInspection = (lot: MaterialLot): Observable<MaterialLot> =>
-    this.http.put<MaterialLotResource>(`${this.lotsUrl}/${lot.id}/inspection`, {
+    this.http.post<MaterialLotResource>(`${this.lotsUrl}/${lot.id}/inspections`, {
       packagingVerified: lot.packagingVerified, identityVerified: lot.identityVerified,
       samplingStatus: 'requested', storageLocation: lot.storageLocation
     }).pipe(map(resource => this.lotAssembler.toEntityFromResource(resource)));
