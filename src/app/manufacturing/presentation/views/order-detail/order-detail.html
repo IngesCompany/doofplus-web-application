@@ -4,7 +4,10 @@
       [breadcrumb]="['shell.workspace' | translate, 'environments.production.short' | translate, 'nav.production-orders' | translate, po.code]"
       [title]="('manufacturing.orders.order-title' | translate) + ' ' + po.code"
       [subtitle]="(product()?.name ?? '') + ' (' + po.productCode + ') · MFR-' + po.productCode + ' ' + (formula()?.version ?? '') + ' · ' + po.batchCode">
-      <button mat-flat-button type="button" (click)="recordOperation()" [disabled]="!!heldOperation()">{{ 'manufacturing.orders.record' | translate }}</button>
+      @if (po.status === 'planned') {
+        <button mat-stroked-button type="button" (click)="openReject()">{{ 'manufacturing.orders.reject' | translate }}</button>
+      }
+      <button mat-flat-button type="button" (click)="recordOperation()" [disabled]="!!heldOperation() || po.status === 'rejected'">{{ 'manufacturing.orders.record' | translate }}</button>
     </app-page-header>
 
     @if (heldOperation(); as held) {
@@ -75,7 +78,11 @@
         <mat-card appearance="outlined" class="panel context">
           <h2>{{ 'manufacturing.orders.context' | translate }}</h2>
           <p class="label">{{ 'manufacturing.orders.status' | translate }}</p>
-          <span class="chip chip-dot" [class]="po.status === 'on-hold' ? 'chip-danger' : po.status === 'planned' ? 'chip-neutral' : 'chip-success'">{{ 'manufacturing.order-status.' + po.status | translate }}</span>
+          <span class="chip chip-dot" [class]="orderToneOf(po.status)">{{ 'manufacturing.order-status.' + po.status | translate }}</span>
+          @if (po.rejectionReason) {
+            <p class="label">{{ 'manufacturing.orders.rejection-reason' | translate }}</p>
+            <p>{{ po.rejectionReason }}</p>
+          }
           <p class="label">{{ 'manufacturing.products.product' | translate }}</p>
           <p>{{ product()?.name }} · {{ po.productCode }}</p>
           <p class="label">{{ 'manufacturing.orders.planned-quantity' | translate }}</p>
