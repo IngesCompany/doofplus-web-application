@@ -291,8 +291,9 @@ export class ManufacturingStore {
    * @returns Normalized message.
    */
   private problemMessage = (error: unknown, fallback: string): string => {
-    const problem = (error as {error?: {detail?: string}})?.error;
-    return problem?.detail ?? this.formatError(error, fallback);
+    // The platform answers a ProblemDetail: "details" says why a value is invalid, "detail" says what failed.
+    const problem = (error as {error?: {detail?: string; details?: string}})?.error;
+    return problem?.details ?? problem?.detail ?? this.formatError(error, fallback);
   };
 
   private formatError = (error: unknown, fallback: string): string =>
