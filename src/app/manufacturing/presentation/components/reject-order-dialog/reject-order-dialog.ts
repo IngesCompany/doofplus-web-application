@@ -1,5 +1,5 @@
 import {Component, inject, signal} from '@angular/core';
-import {FormControl, ReactiveFormsModule, Validators} from '@angular/forms';
+import {FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {TranslatePipe} from '@ngx-translate/core';
 import {MAT_DIALOG_DATA, MatDialogActions, MatDialogClose, MatDialogContent, MatDialogRef, MatDialogTitle} from '@angular/material/dialog';
 import {MatButton} from '@angular/material/button';
@@ -23,7 +23,8 @@ export interface RejectOrderDialogData {
   selector: 'app-reject-order-dialog',
   imports: [ReactiveFormsModule, TranslatePipe, MatDialogTitle, MatDialogContent, MatDialogActions, MatDialogClose,
     MatButton, MatFormField, MatLabel, MatError, MatHint, MatInput],
-  templateUrl: './reject-order-dialog.html'
+  templateUrl: './reject-order-dialog.html',
+  styles: ['.full-width { display: block; width: 100%; margin-top: 8px; }']
 })
 export class RejectOrderDialog {
   private readonly store = inject(ManufacturingStore);
@@ -34,10 +35,15 @@ export class RejectOrderDialog {
   protected readonly maxLength = 500;
 
   /** Reason of the rejection. */
-  protected readonly reason = new FormControl('', {
-    nonNullable: true,
-    validators: [Validators.required, Validators.pattern(/\S/), Validators.maxLength(this.maxLength)]
+  protected readonly form = new FormGroup({
+    reason: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.pattern(/\S/), Validators.maxLength(this.maxLength)]
+    })
   });
+
+  /** Field of the reason. */
+  protected readonly reason = this.form.controls.reason;
 
   /** Whether the rejection is being sent. */
   protected readonly sending = signal(false);

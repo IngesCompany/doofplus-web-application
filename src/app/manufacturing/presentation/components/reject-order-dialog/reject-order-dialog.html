@@ -1,10 +1,10 @@
 <h2 mat-dialog-title>{{ 'manufacturing.orders.reject-title' | translate: {code: data.code} }}</h2>
-<form (ngSubmit)="reject()" novalidate>
+<form [formGroup]="form" (ngSubmit)="reject()" novalidate>
   <mat-dialog-content>
     <p class="muted">{{ 'manufacturing.orders.reject-text' | translate }}</p>
     <mat-form-field appearance="outline" class="full-width">
       <mat-label>{{ 'manufacturing.orders.rejection-reason' | translate }}</mat-label>
-      <textarea matInput [formControl]="reason" rows="4" [attr.maxlength]="maxLength" required cdkFocusInitial></textarea>
+      <textarea matInput formControlName="reason" rows="4" [attr.maxlength]="maxLength" required cdkFocusInitial></textarea>
       <mat-hint align="end">{{ reason.value.length }} / {{ maxLength }}</mat-hint>
       <mat-error>{{ 'manufacturing.orders.reason-error' | translate }}</mat-error>
     </mat-form-field>
