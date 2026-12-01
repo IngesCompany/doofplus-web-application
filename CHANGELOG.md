@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 ### Changed
+- Quality indicators show the last 12 months: the deviations by root cause and month, the recurrent root causes with their linked CAPA, and the traceability completeness over the batches that really finished production, instead of fixed numbers and dates.
 - Subscriptions no longer promise a renewal reminder by email or an email verification before the first charge.
 
 
