@@ -6,7 +6,11 @@ import { Equipment } from '../domain/model/equipment.entity';
 import { Sensor } from '../domain/model/sensor.entity';
 import { Reading } from '../domain/model/reading.entity';
 import { Alert } from '../domain/model/alert.entity';
+import { EquipmentCalibration } from '../domain/model/equipment-calibration.entity';
+import { EquipmentMaintenance } from '../domain/model/equipment-maintenance.entity';
 import { EquipmentApiEndpoint } from './equipment-api-endpoint';
+import { EquipmentCalibrationsApiEndpoint } from './equipment-calibrations-api-endpoint';
+import { EquipmentMaintenancesApiEndpoint } from './equipment-maintenances-api-endpoint';
 import { SensorsApiEndpoint } from './sensors-api-endpoint';
 import { ReadingsApiEndpoint } from './readings-api-endpoint';
 import { AlertsApiEndpoint } from './alerts-api-endpoint';
@@ -24,6 +28,32 @@ export class MonitoringApi extends BaseApi {
 
   /** Retrieves the equipment inventory. */
   getEquipment = (): Observable<Equipment[]> => this.equipmentEndpoint.getAll();
+
+  /** Retrieves the calibration history of one piece of equipment. */
+  getCalibrations = (id: number): Observable<EquipmentCalibration[]> =>
+    new EquipmentCalibrationsApiEndpoint(this.http, id).getAll();
+
+  /** Records a calibration for one piece of equipment. */
+  recordCalibration = (
+    id: number,
+    data: Omit<EquipmentCalibration, 'id'>,
+  ): Observable<EquipmentCalibration> =>
+    new EquipmentCalibrationsApiEndpoint(this.http, id).create(
+      new EquipmentCalibration(0, data.date, data.certificate, data.performedBy, data.nextCalibrationDate),
+    );
+
+  /** Retrieves the maintenance history of one piece of equipment. */
+  getMaintenances = (id: number): Observable<EquipmentMaintenance[]> =>
+    new EquipmentMaintenancesApiEndpoint(this.http, id).getAll();
+
+  /** Records maintenance for one piece of equipment. */
+  recordMaintenance = (
+    id: number,
+    data: Omit<EquipmentMaintenance, 'id'>,
+  ): Observable<EquipmentMaintenance> =>
+    new EquipmentMaintenancesApiEndpoint(this.http, id).create(
+      new EquipmentMaintenance(0, data.date, data.task, data.performedBy, data.nextMaintenanceDate),
+    );
 
   /** Updates a piece of equipment. */
   updateEquipment = (equipment: Equipment): Observable<Equipment> =>
