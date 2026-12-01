@@ -377,15 +377,15 @@
     "no-change": "Choose another plan or billing cycle to review the change.",
     "cancellation": "Cancellation policy: access continues through the end of the paid term. Export records before account closure.",
     "payment-method": "Payment method",
-    "no-card": "No card registered yet. The first charge is requested after email verification.",
+    "no-card": "No card registered yet. Pay the first period with Niubiz to activate the subscription.",
     "billing-contact": "Billing contact",
     "states": "Payment states",
     "state-declined": "Declined payment",
     "state-declined-text": "Niubiz declined the charge. The subscription stays Pending and the reason is shown.",
     "state-upgrades": "No silent upgrades",
     "state-upgrades-text": "Only organization admins can confirm plan changes.",
-    "state-reminder": "Renewal reminder",
-    "state-reminder-text": "Sent to {{email}} 7 days before each renewal.",
+    "state-reminder": "Billing contact",
+    "state-reminder-text": "Billing email of the laboratory: {{email}}.",
     "none": "The organization has no subscription."
   },
   "organizations": {

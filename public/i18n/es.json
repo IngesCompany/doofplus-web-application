@@ -377,15 +377,15 @@
     "no-change": "Elige otro plan o ciclo de facturación para revisar el cambio.",
     "cancellation": "Política de cancelación: el acceso sigue hasta el final del periodo pagado. Exporta los registros antes de cerrar la cuenta.",
     "payment-method": "Medio de pago",
-    "no-card": "Todavía no hay tarjeta registrada. El primer cobro se solicita tras verificar el correo.",
+    "no-card": "Todavía no hay tarjeta registrada. Paga el primer periodo con Niubiz para activar la suscripción.",
     "billing-contact": "Contacto de facturación",
     "states": "Estados del pago",
     "state-declined": "Pago rechazado",
     "state-declined-text": "Niubiz rechazó el cobro. La suscripción queda Pendiente y se muestra el motivo.",
     "state-upgrades": "Sin cambios silenciosos",
     "state-upgrades-text": "Solo los administradores de la organización pueden confirmar cambios de plan.",
-    "state-reminder": "Recordatorio de renovación",
-    "state-reminder-text": "Se envía a {{email}} 7 días antes de cada renovación.",
+    "state-reminder": "Contacto de facturación",
+    "state-reminder-text": "Correo de facturación del laboratorio: {{email}}.",
     "none": "La organización no tiene suscripción."
   },
   "organizations": {
