@@ -19,17 +19,17 @@ export class EquipmentCalibrationsAssembler implements BaseAssembler<
   toEntityFromResource = (resource: EquipmentCalibrationResource): EquipmentCalibration =>
     new EquipmentCalibration(
       resource.id,
-      resource.date,
+      resource.calibrationDate,
       resource.certificate,
       resource.performedBy,
-      resource.nextCalibrationDate,
+      resource.calibrationDue,
     );
 
   toResourceFromEntity = (entity: EquipmentCalibration): EquipmentCalibrationResource => ({
     id: entity.id,
-    date: entity.date,
+    calibrationDate: entity.calibrationDate,
     certificate: entity.certificate,
     performedBy: entity.performedBy,
-    nextCalibrationDate: entity.nextCalibrationDate,
+    calibrationDue: entity.calibrationDue,
   });
 }

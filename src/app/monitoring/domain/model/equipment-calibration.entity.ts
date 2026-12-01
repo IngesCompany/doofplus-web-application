@@ -6,9 +6,9 @@ import { BaseEntity } from '../../../shared/domain/model/base-entity';
 export class EquipmentCalibration implements BaseEntity {
   constructor(
     public readonly id: number,
-    public readonly date: string,
+    public readonly calibrationDate: string,
     public readonly certificate: string,
     public readonly performedBy: string,
-    public readonly nextCalibrationDate: string,
+    public readonly calibrationDue: string,
   ) {}
 }

@@ -111,7 +111,7 @@
           <table mat-table [dataSource]="store.calibrations()" [attr.aria-label]="'monitoring.equipment.calibration-history' | translate">
             <ng-container matColumnDef="date">
               <th mat-header-cell *matHeaderCellDef>{{ 'monitoring.equipment.date' | translate }}</th>
-              <td mat-cell *matCellDef="let record">{{ record.date | date: 'MMM dd, yyyy' }}</td>
+              <td mat-cell *matCellDef="let record">{{ record.calibrationDate | date: 'MMM dd, yyyy' }}</td>
             </ng-container>
             <ng-container matColumnDef="certificate">
               <th mat-header-cell *matHeaderCellDef>{{ 'monitoring.equipment.certificate' | translate }}</th>
@@ -123,7 +123,7 @@
             </ng-container>
             <ng-container matColumnDef="nextDate">
               <th mat-header-cell *matHeaderCellDef>{{ 'monitoring.equipment.next-calibration' | translate }}</th>
-              <td mat-cell *matCellDef="let record">{{ record.nextCalibrationDate | date: 'MMM dd, yyyy' }}</td>
+              <td mat-cell *matCellDef="let record">{{ record.calibrationDue | date: 'MMM dd, yyyy' }}</td>
             </ng-container>
             <tr mat-header-row *matHeaderRowDef="['date', 'certificate', 'performedBy', 'nextDate']"></tr>
             <tr mat-row *matRowDef="let record; columns: ['date', 'certificate', 'performedBy', 'nextDate']"></tr>
@@ -135,7 +135,7 @@
             <h3>{{ 'monitoring.equipment.record-calibration' | translate }}</h3>
             <mat-form-field appearance="outline">
               <mat-label>{{ 'monitoring.equipment.date' | translate }}</mat-label>
-              <input matInput type="date" formControlName="date">
+              <input matInput type="date" formControlName="calibrationDate">
             </mat-form-field>
             <mat-form-field appearance="outline">
               <mat-label>{{ 'monitoring.equipment.certificate' | translate }}</mat-label>
@@ -147,7 +147,7 @@
             </mat-form-field>
             <mat-form-field appearance="outline">
               <mat-label>{{ 'monitoring.equipment.next-calibration' | translate }}</mat-label>
-              <input matInput type="date" formControlName="nextCalibrationDate">
+              <input matInput type="date" formControlName="calibrationDue">
             </mat-form-field>
             <button mat-flat-button type="submit">{{ 'monitoring.equipment.save-record' | translate }}</button>
           </form>
@@ -168,11 +168,11 @@
           <table mat-table [dataSource]="store.maintenances()" [attr.aria-label]="'monitoring.equipment.maintenance-history' | translate">
             <ng-container matColumnDef="date">
               <th mat-header-cell *matHeaderCellDef>{{ 'monitoring.equipment.date' | translate }}</th>
-              <td mat-cell *matCellDef="let record">{{ record.date | date: 'MMM dd, yyyy' }}</td>
+              <td mat-cell *matCellDef="let record">{{ record.maintenanceDate | date: 'MMM dd, yyyy' }}</td>
             </ng-container>
-            <ng-container matColumnDef="task">
-              <th mat-header-cell *matHeaderCellDef>{{ 'monitoring.equipment.task' | translate }}</th>
-              <td mat-cell *matCellDef="let record">{{ record.task }}</td>
+            <ng-container matColumnDef="workOrder">
+              <th mat-header-cell *matHeaderCellDef>{{ 'monitoring.equipment.work-order' | translate }}</th>
+              <td mat-cell *matCellDef="let record">{{ record.workOrder }}</td>
             </ng-container>
             <ng-container matColumnDef="performedBy">
               <th mat-header-cell *matHeaderCellDef>{{ 'monitoring.equipment.performed-by' | translate }}</th>
@@ -180,10 +180,10 @@
             </ng-container>
             <ng-container matColumnDef="nextDate">
               <th mat-header-cell *matHeaderCellDef>{{ 'monitoring.equipment.next-maintenance' | translate }}</th>
-              <td mat-cell *matCellDef="let record">{{ record.nextMaintenanceDate | date: 'MMM dd, yyyy' }}</td>
+              <td mat-cell *matCellDef="let record">{{ record.nextMaintenance | date: 'MMM dd, yyyy' }}</td>
             </ng-container>
-            <tr mat-header-row *matHeaderRowDef="['date', 'task', 'performedBy', 'nextDate']"></tr>
-            <tr mat-row *matRowDef="let record; columns: ['date', 'task', 'performedBy', 'nextDate']"></tr>
+            <tr mat-header-row *matHeaderRowDef="['date', 'workOrder', 'performedBy', 'nextDate']"></tr>
+            <tr mat-row *matRowDef="let record; columns: ['date', 'workOrder', 'performedBy', 'nextDate']"></tr>
             <tr class="mat-mdc-row" *matNoDataRow><td class="mat-mdc-cell muted" colspan="4">{{ 'monitoring.equipment.no-maintenances' | translate }}</td></tr>
           </table>
         </div>
@@ -192,11 +192,11 @@
             <h3>{{ 'monitoring.equipment.record-maintenance' | translate }}</h3>
             <mat-form-field appearance="outline">
               <mat-label>{{ 'monitoring.equipment.date' | translate }}</mat-label>
-              <input matInput type="date" formControlName="date">
+              <input matInput type="date" formControlName="maintenanceDate">
             </mat-form-field>
             <mat-form-field appearance="outline">
-              <mat-label>{{ 'monitoring.equipment.task' | translate }}</mat-label>
-              <input matInput type="text" formControlName="task">
+              <mat-label>{{ 'monitoring.equipment.work-order' | translate }}</mat-label>
+              <input matInput type="text" formControlName="workOrder">
             </mat-form-field>
             <mat-form-field appearance="outline">
               <mat-label>{{ 'monitoring.equipment.performed-by' | translate }}</mat-label>
@@ -204,7 +204,7 @@
             </mat-form-field>
             <mat-form-field appearance="outline">
               <mat-label>{{ 'monitoring.equipment.next-maintenance' | translate }}</mat-label>
-              <input matInput type="date" formControlName="nextMaintenanceDate">
+              <input matInput type="date" formControlName="nextMaintenance">
             </mat-form-field>
             <button mat-flat-button type="submit">{{ 'monitoring.equipment.save-record' | translate }}</button>
           </form>

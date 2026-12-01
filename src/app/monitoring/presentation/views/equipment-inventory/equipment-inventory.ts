@@ -93,20 +93,26 @@ export class EquipmentInventory {
   });
 
   protected readonly calibrationForm = new FormGroup({
-    date: new FormControl(this.today(), { nonNullable: true, validators: [Validators.required] }),
+    calibrationDate: new FormControl(this.today(), {
+      nonNullable: true,
+      validators: [Validators.required],
+    }),
     certificate: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
     performedBy: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
-    nextCalibrationDate: new FormControl('', {
+    calibrationDue: new FormControl('', {
       nonNullable: true,
       validators: [Validators.required],
     }),
   });
 
   protected readonly maintenanceForm = new FormGroup({
-    date: new FormControl(this.today(), { nonNullable: true, validators: [Validators.required] }),
-    task: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+    maintenanceDate: new FormControl(this.today(), {
+      nonNullable: true,
+      validators: [Validators.required],
+    }),
     performedBy: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
-    nextMaintenanceDate: new FormControl('', {
+    workOrder: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+    nextMaintenance: new FormControl('', {
       nonNullable: true,
       validators: [Validators.required],
     }),
@@ -131,10 +137,10 @@ export class EquipmentInventory {
     }
     this.store.recordCalibration(equipment.id, this.calibrationForm.getRawValue());
     this.calibrationForm.reset({
-      date: this.today(),
+      calibrationDate: this.today(),
       certificate: '',
       performedBy: '',
-      nextCalibrationDate: '',
+      calibrationDue: '',
     });
     this.showCalibrationForm.set(false);
   }
@@ -147,10 +153,10 @@ export class EquipmentInventory {
     }
     this.store.recordMaintenance(equipment.id, this.maintenanceForm.getRawValue());
     this.maintenanceForm.reset({
-      date: this.today(),
-      task: '',
+      maintenanceDate: this.today(),
       performedBy: '',
-      nextMaintenanceDate: '',
+      workOrder: '',
+      nextMaintenance: '',
     });
     this.showMaintenanceForm.set(false);
   }

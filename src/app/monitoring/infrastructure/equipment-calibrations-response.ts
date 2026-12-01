@@ -4,10 +4,10 @@ import { BaseResource, BaseResponse } from '../../shared/infrastructure/base-res
  * Resource representation of an equipment calibration.
  */
 export interface EquipmentCalibrationResource extends BaseResource {
-  date: string;
+  calibrationDate: string;
   certificate: string;
   performedBy: string;
-  nextCalibrationDate: string;
+  calibrationDue: string;
 }
 
 /**

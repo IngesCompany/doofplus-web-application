@@ -4,10 +4,10 @@ import { BaseResource, BaseResponse } from '../../shared/infrastructure/base-res
  * Resource representation of an equipment maintenance.
  */
 export interface EquipmentMaintenanceResource extends BaseResource {
-  date: string;
-  task: string;
+  maintenanceDate: string;
   performedBy: string;
-  nextMaintenanceDate: string;
+  workOrder: string;
+  nextMaintenance: string;
 }
 
 /**
