@@ -7,18 +7,18 @@
 
 Official implementation of the DoofPlus Web Application, built from the Figma mock-ups of the project report.
 
-It follows the course base project (`learning-center`): Angular 22, Angular Material, ngx-translate (English and Spanish) and a fake REST API with json-server. Each bounded context has its own `domain`, `application`, `infrastructure` and `presentation` layers, and the shared base classes (`BaseApi`, `BaseApiEndpoint`, `BaseAssembler`, `BaseForm`) live in `src/app/shared`.
+It follows the course base project (`learning-center`): Angular 22, Angular Material, ngx-translate (English and Spanish), and consumes the DoofPlus Platform (RESTful API). Each bounded context has its own `domain`, `application`, `infrastructure` and `presentation` layers, and the shared base classes (`BaseApi`, `BaseApiEndpoint`, `BaseAssembler`, `BaseForm`) live in `src/app/shared`.
 
 ## 🚀 Run & Installation
 
 ### Prerequisites
 - [Node.js](https://nodejs.org/) (v20+ recommended)
 - npm package manager
+- DoofPlus Platform RESTful API running locally (profile `dev`) or deployed
 
 ### Setup
 ```bash
 npm install
-npm run server
 npm start
 ```
 - `npm run server` starts the fake API at `http://localhost:3000/api/v1` (data in `server/db.json`). 
@@ -88,5 +88,5 @@ src/app/<bounded-context>/
 - **Framework:** Angular 22 (Zoneless configuration with Signals).
 - **UI Library:** Angular Material.
 - **i18n:** `ngx-translate` for real-time localization (EN/ES).
-- **Mock Backend:** `json-server` routing complex relational data.
+- **Backend API:** DoofPlus Platform RESTful API (Spring Boot).
 - **Components:** Standalone components (no NgModules).
