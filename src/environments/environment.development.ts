@@ -2,7 +2,6 @@ export const environment = {
   production: false,
   // DoofPlus Platform (RESTful Web Services) running locally: every bounded context
   platformProviderApiBaseUrl: 'http://localhost:8080/api/v1',
-  // Fake API (json-server, npm run server) for the resources not connected yet: IAM profiles and invitations and Subscriptions
   platformProviderQualityDocumentsEndpointPath: '/quality-documents',
   platformProviderDeviationsEndpointPath: '/deviations',
   platformProviderEvidenceEndpointPath: '/evidence',
