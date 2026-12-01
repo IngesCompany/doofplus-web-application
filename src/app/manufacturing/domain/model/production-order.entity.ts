@@ -40,7 +40,7 @@ export class ProductionOrder implements BaseEntity {
   #line: string;
 
   /**
-   * Status of the order (planned, approved, in-progress, on-hold or completed).
+   * Status of the order (planned, approved, in-progress, on-hold, completed or rejected).
    */
   #status: string;
 
@@ -55,10 +55,15 @@ export class ProductionOrder implements BaseEntity {
   #plannedEnd: string;
 
   /**
+   * Why the order was rejected, empty when it was not.
+   */
+  #rejectionReason: string;
+
+  /**
    * Creates a new production order.
    * @param productionOrder - Initial values of the production order.
    */
-  constructor(productionOrder: { id: number; code: string; productCode: string; formulaId: number; batchCode: string; plannedQuantity: number; line: string; status: string; plannedStart: string; plannedEnd: string }) {
+  constructor(productionOrder: { id: number; code: string; productCode: string; formulaId: number; batchCode: string; plannedQuantity: number; line: string; status: string; plannedStart: string; plannedEnd: string; rejectionReason?: string }) {
     this.#id = productionOrder.id;
     this.#code = productionOrder.code;
     this.#productCode = productionOrder.productCode;
@@ -69,6 +74,7 @@ export class ProductionOrder implements BaseEntity {
     this.#status = productionOrder.status;
     this.#plannedStart = productionOrder.plannedStart;
     this.#plannedEnd = productionOrder.plannedEnd;
+    this.#rejectionReason = productionOrder.rejectionReason ?? '';
   }
 
   get id(): number { return this.#id; }
@@ -100,4 +106,7 @@ export class ProductionOrder implements BaseEntity {
 
   get plannedEnd(): string { return this.#plannedEnd; }
   set plannedEnd(value: string) { this.#plannedEnd = value; }
+
+  get rejectionReason(): string { return this.#rejectionReason; }
+  set rejectionReason(value: string) { this.#rejectionReason = value; }
 }

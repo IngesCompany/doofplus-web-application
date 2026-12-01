@@ -32,6 +32,16 @@
           <th mat-header-cell *matHeaderCellDef>{{ 'manufacturing.products.status' | translate }}</th>
           <td mat-cell *matCellDef="let order"><span class="chip chip-dot" [class]="toneOf(order.status)">{{ 'manufacturing.order-status.' + order.status | translate }}</span></td>
         </ng-container>
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef><span class="cdk-visually-hidden">{{ 'manufacturing.orders.actions' | translate }}</span></th>
+          <td mat-cell *matCellDef="let order">
+            @if (order.status === 'planned') {
+              <button mat-button type="button" (click)="openReject(order)">{{ 'manufacturing.orders.reject' | translate }}</button>
+            } @else if (order.rejectionReason) {
+              <span class="sub" [title]="order.rejectionReason">{{ order.rejectionReason }}</span>
+            }
+          </td>
+        </ng-container>
         <tr mat-header-row *matHeaderRowDef="columns"></tr>
         <tr mat-row *matRowDef="let order; columns: columns"></tr>
       </table>

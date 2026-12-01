@@ -31,7 +31,8 @@ export class ProductionOrderAssembler implements BaseAssembler<ProductionOrder, 
       line: resource.line,
       status: fromPlatformEnum(resource.status),
       plannedStart: resource.plannedStart ?? '',
-      plannedEnd: resource.plannedEnd ?? ''
+      plannedEnd: resource.plannedEnd ?? '',
+      rejectionReason: resource.rejectionReason ?? ''
     });
 
   /**

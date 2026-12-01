@@ -8,6 +8,9 @@ import {MatIcon} from '@angular/material/icon';
 import {MatTableModule} from '@angular/material/table';
 import {PageHeader} from '../../../../shared/presentation/components/page-header/page-header';
 import {ManufacturingStore} from '../../../application/manufacturing.store';
+import {ProductionOrder} from '../../../domain/model/production-order.entity';
+import {MatDialog} from '@angular/material/dialog';
+import {RejectOrderDialog, RejectOrderDialogData} from '../../components/reject-order-dialog/reject-order-dialog';
 
 /**
  * List of production orders with their product, batch, line and status.
@@ -19,17 +22,27 @@ import {ManufacturingStore} from '../../../application/manufacturing.store';
 })
 export class OrderList {
   protected readonly store = inject(ManufacturingStore);
+  private readonly dialog = inject(MatDialog);
 
   /**
    * Columns of the order table.
    */
-  protected readonly columns = ['order', 'product', 'quantity', 'line', 'planned', 'status'];
+  protected readonly columns = ['order', 'product', 'quantity', 'line', 'planned', 'status', 'actions'];
 
   /**
    * Color of an order status chip.
    * @param status - Order status.
    */
   protected toneOf(status: string): string {
-    return status === 'on-hold' ? 'chip-danger' : status === 'planned' ? 'chip-neutral' : 'chip-success';
+    return status === 'on-hold' || status === 'rejected' ? 'chip-danger' : status === 'planned' ? 'chip-neutral' : 'chip-success';
+  }
+
+  /**
+   * Opens the dialog that rejects a planned order with its reason.
+   * @param order - The planned order.
+   */
+  protected openReject(order: ProductionOrder): void {
+    this.dialog.open<RejectOrderDialog, RejectOrderDialogData, boolean>(RejectOrderDialog,
+      {width: '520px', maxWidth: 'calc(100vw - 32px)', data: {orderId: order.id, code: order.code}});
   }
 }

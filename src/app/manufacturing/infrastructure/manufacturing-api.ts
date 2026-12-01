@@ -116,6 +116,16 @@ export class ManufacturingApi extends BaseApi {
     }).pipe(map(resource => this.toOrderWithOperations(resource)));
 
   /**
+   * Rejects a planned production order with its reason.
+   * @param orderId - Identifier of the order.
+   * @param reason - Why the order is rejected.
+   * @returns Stream with the rejected order and its operations.
+   */
+  rejectProductionOrder = (orderId: number, reason: string): Observable<OrderWithOperations> =>
+    this.http.post<ProductionOrderResource>(`${this.ordersUrl}/${orderId}/rejections`, {reason})
+      .pipe(map(resource => this.toOrderWithOperations(resource)));
+
+  /**
    * Completes an operation of a production order.
    * @param operation - The operation to complete.
    * @param reference - Reference of the record of the operation.
