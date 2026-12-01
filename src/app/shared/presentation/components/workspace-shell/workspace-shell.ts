@@ -14,6 +14,7 @@ import {MatIconButton} from '@angular/material/button';
 import {MatDivider} from '@angular/material/divider';
 import {MatMenu, MatMenuItem, MatMenuTrigger} from '@angular/material/menu';
 import {LanguageSwitcher} from '../language-switcher/language-switcher';
+import {Footer} from '../footer/footer';
 import {WorkspaceEnvironment, workspaceEnvironments} from '../../workspace-environments';
 import {IamStore} from '../../../../iam/application/iam.store';
 import {environment} from '../../../../../environments/environment';
@@ -23,7 +24,7 @@ import {environment} from '../../../../../environments/environment';
  */
 @Component({
   selector: 'app-workspace-shell',
-  imports: [
+  imports: [Footer, 
     RouterOutlet, RouterLink, RouterLinkActive, TranslatePipe,
     MatSidenavContainer, MatSidenav, MatSidenavContent, MatToolbar, MatNavList, MatListItem,
     MatIcon, MatIconButton, MatDivider, MatMenu, MatMenuItem, MatMenuTrigger,

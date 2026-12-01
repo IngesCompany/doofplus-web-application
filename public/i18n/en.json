@@ -7,7 +7,23 @@
   "footer": {
     "copyright": "Copyright © 2026 IngesCompany. All rights reserved.",
     "terms": "Terms of Service",
-    "privacy": "Privacy Policy"
+    "privacy": "Privacy Policy",
+    "tagline": "Pharmaceutical quality management with IoT and regulatory compliance.",
+    "product": "Product",
+    "features": "Features",
+    "pricing": "Pricing Plans",
+    "how": "How it works",
+    "company": "Company",
+    "about": "About Us",
+    "team": "Our Team",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "location": "Lima, Perú",
+    "legal": "Legal",
+    "social": "Social Media",
+    "developers": "Developers",
+    "api-docs": "API documentation (Swagger)",
+    "api-source": "RESTful API on GitHub"
   },
   "manufacturing": {
     "units": "units",
@@ -1225,5 +1241,12 @@
       "not-approval": "Not an approval channel",
       "not-approval-text": "Approvals and releases require an electronic signature in their own screen."
     }
+  },
+  "social": {
+    "linkedin": "DoofPlus on LinkedIn",
+    "github": "DoofPlus on GitHub",
+    "twitter": "DoofPlus on X (Twitter)",
+    "youtube": "DoofPlus on YouTube",
+    "instagram": "DoofPlus on Instagram"
   }
 }

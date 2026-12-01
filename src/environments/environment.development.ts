@@ -37,5 +37,5 @@ export const environment = {
   platformProviderSensorsEndpointPath: '/sensors',
   platformProviderReadingsEndpointPath: '/readings',
   platformProviderAlertsEndpointPath: '/alerts',
-  landingPageUrl: 'http://localhost:8080/',
+  landingPageUrl: 'https://ingescompany.github.io/doofplus-website/',
 };
