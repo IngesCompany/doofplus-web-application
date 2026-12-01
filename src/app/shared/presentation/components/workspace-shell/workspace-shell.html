@@ -65,10 +65,7 @@
       @if (user(); as current) {
         <p>{{ current.organizationName }} · {{ current.plant }} · {{ today() }} · {{ 'shell.utc' | translate }} · {{ 'shell.role-based' | translate }}</p>
       }
-      <nav [attr.aria-label]="'shell.legal' | translate">
-        <a [href]="landingUrl + 'terms.html'" target="_blank" rel="noopener">{{ 'footer.terms' | translate }}</a>
-        <a [href]="landingUrl + 'privacy.html'" target="_blank" rel="noopener">{{ 'footer.privacy' | translate }}</a>
-      </nav>
     </footer>
+    <app-footer/>
   </mat-sidenav-content>
 </mat-sidenav-container>
