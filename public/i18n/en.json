@@ -36,7 +36,8 @@
       "approved": "Approved",
       "in-progress": "In progress",
       "on-hold": "On hold",
-      "completed": "Completed"
+      "completed": "Completed",
+      "rejected": "Rejected"
     },
     "operation-status": {
       "complete": "Complete",
@@ -159,7 +160,13 @@
       "planned-quantity": "Planned quantity",
       "approved": "Approved",
       "planned-execution": "Planned execution",
-      "not-found": "No production order matches that code."
+      "not-found": "No production order matches that code.",
+      "reject": "Reject order",
+      "reject-title": "Reject order {{code}}",
+      "reject-text": "A rejected order is never approved or started, and no batch is produced from it.",
+      "rejection-reason": "Reason for rejection",
+      "reason-error": "Write the reason, up to 500 characters.",
+      "actions": "Actions"
     },
     "receipt": {
       "title": "Raw-material receipt",
