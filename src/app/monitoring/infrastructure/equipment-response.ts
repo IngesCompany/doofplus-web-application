@@ -49,6 +49,10 @@ export interface EquipmentResource extends BaseResource {
    */
   workOrder: string;
   /**
+   * Whether the equipment's preventive maintenance is overdue.
+   */
+  maintenanceOverdue: boolean;
+  /**
    * Short note about the current condition.
    */
   healthNote: string;

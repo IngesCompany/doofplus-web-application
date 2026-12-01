@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -57,18 +57,23 @@ export class EquipmentInventory {
   protected readonly selectedCode = signal('EQ-COAT-02');
 
   /**
+   * Equipment currently selected in the inventory.
+   */
+  protected readonly selectedEquipment = computed(() =>
+    this.store.equipment().find((item) => item.code === this.selectedCode()),
+  );
+
+  constructor() {
+    effect(() => {
+      const equipment = this.selectedEquipment();
+      if (equipment) this.store.loadEquipmentHistory(equipment.id);
+    });
+  }
+
+  /**
    * Sensors of the selected equipment.
    */
   protected readonly sensors = computed(() => this.store.sensorsOf(this.selectedCode())());
-
-  /**
-   * First piece of equipment that is not fit for use, shown in the calibration and maintenance cards.
-   */
-  protected readonly attention = computed(
-    () =>
-      this.store.equipment().find((item) => item.calibrationStatus === 'not-fit') ??
-      this.store.equipment().find((item) => item.calibrationStatus === 'due'),
-  );
 
   /**
    * Whether the device ID entered is already registered.
@@ -87,12 +92,74 @@ export class EquipmentInventory {
     equipmentCode: new FormControl('EQ-COAT-02', { nonNullable: true }),
   });
 
+  protected readonly calibrationForm = new FormGroup({
+    date: new FormControl(this.today(), { nonNullable: true, validators: [Validators.required] }),
+    certificate: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+    performedBy: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+    nextCalibrationDate: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required],
+    }),
+  });
+
+  protected readonly maintenanceForm = new FormGroup({
+    date: new FormControl(this.today(), { nonNullable: true, validators: [Validators.required] }),
+    task: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+    performedBy: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+    nextMaintenanceDate: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required],
+    }),
+  });
+
+  protected readonly showCalibrationForm = signal(false);
+  protected readonly showMaintenanceForm = signal(false);
+
   /**
    * Color of a calibration status chip.
    * @param status - Calibration status.
    */
   protected calibrationTone(status: string): string {
     return status === 'fit' ? 'chip-success' : status === 'due' ? 'chip-warning' : 'chip-danger';
+  }
+
+  protected registerCalibration(): void {
+    const equipment = this.selectedEquipment();
+    if (this.calibrationForm.invalid || !equipment) {
+      this.calibrationForm.markAllAsTouched();
+      return;
+    }
+    this.store.recordCalibration(equipment.id, this.calibrationForm.getRawValue());
+    this.calibrationForm.reset({
+      date: this.today(),
+      certificate: '',
+      performedBy: '',
+      nextCalibrationDate: '',
+    });
+    this.showCalibrationForm.set(false);
+  }
+
+  protected registerMaintenance(): void {
+    const equipment = this.selectedEquipment();
+    if (this.maintenanceForm.invalid || !equipment) {
+      this.maintenanceForm.markAllAsTouched();
+      return;
+    }
+    this.store.recordMaintenance(equipment.id, this.maintenanceForm.getRawValue());
+    this.maintenanceForm.reset({
+      date: this.today(),
+      task: '',
+      performedBy: '',
+      nextMaintenanceDate: '',
+    });
+    this.showMaintenanceForm.set(false);
+  }
+
+  private today(): string {
+    const date = new Date();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${date.getFullYear()}-${month}-${day}`;
   }
 
   /**
