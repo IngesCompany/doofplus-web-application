@@ -8,8 +8,8 @@
 
   <div class="stats">
     <mat-card appearance="outlined" class="stat"><p class="stat-label">{{ 'quality.indicators.complete' | translate }}</p>
-      <p class="stat-value">{{ (closedBatches - store.gaps().length) * 100 / closedBatches }} %</p>
-      <p class="stat-note">{{ 'quality.indicators.complete-note' | translate: {done: closedBatches - store.gaps().length, total: closedBatches} }}</p></mat-card>
+      <p class="stat-value">{{ completeness() === null ? '—' : completeness() + ' %' }}</p>
+      <p class="stat-note">{{ 'quality.indicators.complete-note' | translate: {done: completeBatches(), total: closedBatches()} }}</p></mat-card>
     <mat-card appearance="outlined" class="stat"><p class="stat-label">{{ 'quality.indicators.missing' | translate }}</p><p class="stat-value">{{ store.gaps().length }}</p>
       <p class="stat-note">{{ 'quality.indicators.missing-note' | translate }}</p></mat-card>
     <mat-card appearance="outlined" class="stat"><p class="stat-label">{{ 'quality.indicators.closed' | translate }}</p><p class="stat-value">{{ closedDeviations() }}</p>
@@ -35,7 +35,7 @@
     <td mat-cell *matCellDef="let gap">{{ gap.missingRecord }}</td>
   </ng-container>
   <tr mat-header-row *matHeaderRowDef="['c0', 'c1', 'c2']"></tr>
-  <tr mat-row *matRowDef="let gap; columns: ['c0', 'c1', 'c2']" class="clickable" [class.highlight]="gap.batchCode === selectedGap()" (click)="selectedGap.set(gap.batchCode)"></tr>
+  <tr mat-row *matRowDef="let gap; columns: ['c0', 'c1', 'c2']" class="clickable" [class.highlight]="gap.batchCode === selectedGap()" (click)="selectGap(gap.batchCode)"></tr>
 </table></div>
       @for (gap of store.gaps(); track gap.id) {
         @if (gap.batchCode === selectedGap()) { <p class="card-body detail">{{ gap.batchCode }} · {{ gap.detail }}</p> }
@@ -44,10 +44,10 @@
 
     <mat-card appearance="outlined" class="panel">
       <h2>{{ 'quality.indicators.by-cause' | translate }}</h2>
-      <p class="small muted">{{ 'quality.indicators.by-cause-text' | translate }}</p>
+      <p class="small muted">{{ 'quality.indicators.by-cause-text' | translate: {from: monthLabel(months()[0]), to: monthLabel(months()[months().length - 1])} }}</p>
       <div class="heat" [style.grid-template-columns]="'180px repeat(' + months().length + ', 1fr)'">
         <span></span>
-        @for (month of months(); track month) { <span class="month">{{ month }}</span> }
+        @for (month of months(); track month) { <span class="month">{{ monthLabel(month) }}</span> }
         @for (cause of causes(); track cause) {
           <span class="cause">{{ cause }}</span>
           @for (month of months(); track month) {
@@ -56,7 +56,8 @@
         }
       </div>
       @for (cause of recurrent(); track cause) {
-        <p class="small danger">{{ 'quality.indicators.recurrent-text' | translate: {cause: cause, count: totalOf(cause)} }}</p>
+        <p class="small danger">{{ 'quality.indicators.recurrent-text' | translate: {cause: cause, count: totalOf(cause)} }}
+          @if (capaOf(cause); as capa) { {{ 'quality.indicators.recurrent-capa' | translate: {capa: capa} }} }</p>
       }
     </mat-card>
   </div>
