@@ -1,4 +1,4 @@
-import {Component, computed, HostListener, inject, OnInit, signal} from '@angular/core';
+import {Component, computed, HostListener, inject, input, OnInit, signal} from '@angular/core';
 import {toSignal} from '@angular/core/rxjs-interop';
 import {CurrencyPipe} from '@angular/common';
 import {AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, Validators} from '@angular/forms';
@@ -123,10 +123,24 @@ export class OrganizationRegistration extends BaseForm implements OnInit, LeaveC
   protected readonly administratorEmail = computed(() => this.formValue().administratorEmail || this.translate.instant('organizations.registration.your-email'));
 
   /**
-   * Starts the registration at the form.
+   * Plan chosen in the Plans section of the Website (?plan=standard-lab or ?plan=enterprise).
+   */
+  readonly plan = input<string>();
+
+  /**
+   * Billing cycle chosen in the Plans section of the Website (?billing=monthly or ?billing=annual).
+   */
+  readonly billing = input<string>();
+
+  /**
+   * Starts the registration at the form, with the plan and the billing cycle chosen in the Website, if any.
    */
   ngOnInit(): void {
     this.store.resetRegistration();
+    const plan = this.plan();
+    const billing = this.billing();
+    if (plan && /^[a-z][a-z0-9-]{1,40}$/.test(plan)) this.form.controls.planKey.setValue(plan);
+    if (billing === 'monthly' || billing === 'annual') this.form.controls.billingCycle.setValue(billing);
   }
 
   /**
