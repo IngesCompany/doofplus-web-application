@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 ### Added
+- The registration of an organization starts with the plan and billing cycle chosen in the Plans section of the Website (`/register?plan=enterprise&billing=annual`).
+- The footer of the public pages and of each environment is the footer of the Website, with a Developers column that links to the Swagger UI of the RESTful API and to its repository.
 - Deployment on AWS Amplify Hosting: `amplify.yml` (Node.js 22, `npm ci`, `ng build` and `dist/IngesCompany-Frontend/browser`) and `scripts/set-api-url.mjs`, which writes the API base URL from the `API_URL` variable of Amplify before the build.
 - US57: reject a planned production order with its reason from the order list or the order detail. The dialog cannot be confirmed without a reason, shows why the platform refused the rejection (400, 404 or 409) without changing the order, and the list and the detail show the reason of a rejected order.
 
