@@ -19,17 +19,17 @@ export class EquipmentMaintenancesAssembler implements BaseAssembler<
   toEntityFromResource = (resource: EquipmentMaintenanceResource): EquipmentMaintenance =>
     new EquipmentMaintenance(
       resource.id,
-      resource.date,
-      resource.task,
+      resource.maintenanceDate,
       resource.performedBy,
-      resource.nextMaintenanceDate,
+      resource.workOrder,
+      resource.nextMaintenance,
     );
 
   toResourceFromEntity = (entity: EquipmentMaintenance): EquipmentMaintenanceResource => ({
     id: entity.id,
-    date: entity.date,
-    task: entity.task,
+    maintenanceDate: entity.maintenanceDate,
     performedBy: entity.performedBy,
-    nextMaintenanceDate: entity.nextMaintenanceDate,
+    workOrder: entity.workOrder,
+    nextMaintenance: entity.nextMaintenance,
   });
 }

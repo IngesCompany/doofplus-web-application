@@ -39,7 +39,13 @@ export class MonitoringApi extends BaseApi {
     data: Omit<EquipmentCalibration, 'id'>,
   ): Observable<EquipmentCalibration> =>
     new EquipmentCalibrationsApiEndpoint(this.http, id).create(
-      new EquipmentCalibration(0, data.date, data.certificate, data.performedBy, data.nextCalibrationDate),
+      new EquipmentCalibration(
+        0,
+        data.calibrationDate,
+        data.certificate,
+        data.performedBy,
+        data.calibrationDue,
+      ),
     );
 
   /** Retrieves the maintenance history of one piece of equipment. */
@@ -52,7 +58,13 @@ export class MonitoringApi extends BaseApi {
     data: Omit<EquipmentMaintenance, 'id'>,
   ): Observable<EquipmentMaintenance> =>
     new EquipmentMaintenancesApiEndpoint(this.http, id).create(
-      new EquipmentMaintenance(0, data.date, data.task, data.performedBy, data.nextMaintenanceDate),
+      new EquipmentMaintenance(
+        0,
+        data.maintenanceDate,
+        data.performedBy,
+        data.workOrder,
+        data.nextMaintenance,
+      ),
     );
 
   /** Updates a piece of equipment. */

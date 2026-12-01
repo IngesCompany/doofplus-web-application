@@ -34,10 +34,14 @@ export class MonitoringStore {
   readonly readings = this.readingsSignal.asReadonly();
   readonly alerts = this.alertsSignal.asReadonly();
   readonly calibrations = computed(() =>
-    [...this.calibrationsSignal()].sort((a, b) => b.date.localeCompare(a.date)),
+    [...this.calibrationsSignal()].sort((a, b) =>
+      b.calibrationDate.localeCompare(a.calibrationDate),
+    ),
   );
   readonly maintenances = computed(() =>
-    [...this.maintenancesSignal()].sort((a, b) => b.date.localeCompare(a.date)),
+    [...this.maintenancesSignal()].sort((a, b) =>
+      b.maintenanceDate.localeCompare(a.maintenanceDate),
+    ),
   );
   readonly error = this.errorSignal.asReadonly();
 

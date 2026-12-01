@@ -625,6 +625,7 @@
       "performed-by": "Performed by",
       "next-calibration": "Next calibration",
       "task": "Work performed",
+      "work-order": "Work order",
       "no-calibrations": "No calibrations recorded.",
       "no-maintenances": "No maintenance records.",
       "maintenance-overdue": "Maintenance overdue",

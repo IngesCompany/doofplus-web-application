@@ -6,9 +6,9 @@ import { BaseEntity } from '../../../shared/domain/model/base-entity';
 export class EquipmentMaintenance implements BaseEntity {
   constructor(
     public readonly id: number,
-    public readonly date: string,
-    public readonly task: string,
+    public readonly maintenanceDate: string,
     public readonly performedBy: string,
-    public readonly nextMaintenanceDate: string,
+    public readonly workOrder: string,
+    public readonly nextMaintenance: string,
   ) {}
 }
