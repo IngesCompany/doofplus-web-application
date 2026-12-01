@@ -7,8 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+
 ### Added
 - Deployment on AWS Amplify Hosting: `amplify.yml` (Node.js 22, `npm ci`, `ng build` and `dist/IngesCompany-Frontend/browser`) and `scripts/set-api-url.mjs`, which writes the API base URL from the `API_URL` variable of Amplify before the build.
+
+### Removed
+- Removed the Fake API (json-server); the app works only against the DoofPlus Platform.
+
+### Added
+- Deployment on AWS Amplify Hosting: `amplify.yml` (Node.js 22, `npm ci`, `ng build` and `dist/IngesCompany-Frontend/browser`) and `scripts/set-api-url.mjs`, which writes the API base URL from the `API_URL` variable of Amplify before the build.
+
 
 
 ## [1.4.1] - 2026-11-24
