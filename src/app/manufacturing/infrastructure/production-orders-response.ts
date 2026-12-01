@@ -16,6 +16,7 @@ export interface ProductionOrderResource extends BaseResource {
   plannedStart: string;
   plannedEnd: string;
   operations: OperationResource[];
+  rejectionReason?: string | null;
 }
 
 /**
