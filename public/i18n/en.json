@@ -361,8 +361,8 @@
     },
     "taxes": "taxes not included",
     "next-invoice": "Next invoice",
-    "auto-renew": "Auto-renew enabled",
-    "no-auto-renew": "Auto-renew disabled",
+    "auto-renew": "Renews with the payment of the next period",
+    "no-auto-renew": "Cancelled · access until the end of the paid period",
     "cycle": {
       "monthly": "Monthly",
       "annual": "Annual · 2 months free"

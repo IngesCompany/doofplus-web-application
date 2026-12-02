@@ -361,8 +361,8 @@
     },
     "taxes": "sin impuestos",
     "next-invoice": "Próxima factura",
-    "auto-renew": "Renovación automática activa",
-    "no-auto-renew": "Renovación automática desactivada",
+    "auto-renew": "Se renueva con el pago del siguiente periodo",
+    "no-auto-renew": "Cancelada · acceso hasta el fin del periodo pagado",
     "cycle": {
       "monthly": "Mensual",
       "annual": "Anual · 2 meses gratis"
