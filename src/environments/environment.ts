@@ -1,7 +1,7 @@
 export const environment = {
   production: true,
   // DoofPlus Platform (RESTful Web Services) published on Render: every bounded context
-  platformProviderApiBaseUrl: 'https://doofplus-platform.onrender.com/api/v1',
+  platformProviderApiBaseUrl: 'https://doofplus-platform-api.onrender.com/api/v1',
   platformProviderQualityDocumentsEndpointPath: '/quality-documents',
   platformProviderDeviationsEndpointPath: '/deviations',
   platformProviderEvidenceEndpointPath: '/evidence',

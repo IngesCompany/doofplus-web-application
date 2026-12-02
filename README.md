@@ -21,8 +21,27 @@ It follows the course base project (`learning-center`): Angular 22, Angular Mate
 npm install
 npm start
 ```
-- `npm run server` starts the fake API at `http://localhost:3000/api/v1` (data in `server/db.json`). 
-- `npm start` opens the app at `http://localhost:4200/`.
+- `npm start` opens the app at `http://localhost:4200/` against the API at `http://localhost:8080/api/v1` (`environment.development.ts`).
+- `npm run build` builds the production app against the deployed API (`environment.ts`).
+
+## 🌐 Deployment
+
+| Resource | URL |
+|----------|-----|
+| **Web Application** (Firebase Hosting, project `doofplus-webapp`) | https://doofplus-webapp.web.app |
+| **RESTful API** (DoofPlus Platform on Render) | https://doofplus-platform-api.onrender.com/api/v1 |
+| **API documentation** (Swagger UI) | https://doofplus-platform-api.onrender.com |
+| **Website** (GitHub Pages) | https://ingescompany.github.io/doofplus-website/ |
+
+To publish a release on Firebase Hosting:
+
+```bash
+npm ci
+npm run build
+npx firebase-tools deploy --only hosting --project doofplus-webapp
+```
+
+> **Note:** the free plan of Render puts the API to sleep when it is not used, so the first request after a while can take a few minutes.
 
 ## ☁️ Deployment on AWS Amplify
 
