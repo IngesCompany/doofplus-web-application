@@ -28,7 +28,7 @@ npm start
 
 | Resource | URL |
 |----------|-----|
-| **Web Application** (Firebase Hosting, project `doofplus-webapp`) | https://doofplus-webapp.web.app |
+| **Web Application** (Firebase Hosting, project `doofplus-webapp-open`) | https://doofplus-webapp-open.web.app |
 | **RESTful API** (DoofPlus Platform on Render) | https://doofplus-platform-api.onrender.com/api/v1 |
 | **API documentation** (Swagger UI) | https://doofplus-platform-api.onrender.com |
 | **Website** (GitHub Pages) | https://ingescompany.github.io/doofplus-website/ |
@@ -38,7 +38,7 @@ To publish a release on Firebase Hosting:
 ```bash
 npm ci
 npm run build
-npx firebase-tools deploy --only hosting --project doofplus-webapp
+npx firebase-tools deploy --only hosting --project doofplus-webapp-open
 ```
 
 > **Note:** the free plan of Render puts the API to sleep when it is not used, so the first request after a while can take a few minutes.
