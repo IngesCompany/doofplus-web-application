@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-01
+### Added
+- The registration of an organization starts with the plan and billing cycle chosen in the Plans section of the Website (`/register?plan=enterprise&billing=annual`).
+- The footer of the public pages and of each environment is the footer of the Website, with a Developers column that links to the Swagger UI of the RESTful API and to its repository.
+- US57: reject a planned production order with its reason from the order list or the order detail. The dialog cannot be confirmed without a reason, shows why the platform refused the rejection (400, 404 or 409) without changing the order, and the list and the detail show the reason of a rejected order.
+- Equipment history: the calibrations and maintenances of each piece of equipment, recorded and listed through the DoofPlus Platform, and the overdue maintenance flag.
+- Deployment on AWS Amplify Hosting: `amplify.yml` (Node.js 22, `npm ci`, `ng build` and `dist/IngesCompany-Frontend/browser`) and `scripts/set-api-url.mjs`, which writes the API base URL from the `API_URL` variable of Amplify before the build.
+
+### Changed
+- The production build calls the DoofPlus Platform 3 deployed at `https://doofplus-platform-api.onrender.com/api/v1`.
+- Quality indicators show the last 12 months: the deviations by root cause and month, the recurrent root causes with their linked CAPA, and the traceability completeness over the batches that really finished production, instead of fixed numbers and dates.
+- Subscriptions no longer promise a renewal reminder by email or an email verification before the first charge.
+- Manufacturing calls the plural sub-resources of the DoofPlus Platform.
+
+### Removed
+- The Fake API (json-server); the app works only against the DoofPlus Platform.
+
 ## [1.4.1] - 2026-11-24
 ### Changed
 - Manufacturing: releasing a production batch calls `POST /production-batches/{id}/distribution-release` of the DoofPlus Platform 2.0.0.

@@ -7,7 +7,23 @@
   "footer": {
     "copyright": "Copyright © 2026 IngesCompany. Todos los derechos reservados.",
     "terms": "Términos del servicio",
-    "privacy": "Política de privacidad"
+    "privacy": "Política de privacidad",
+    "tagline": "Gestión de calidad farmacéutica con IoT y cumplimiento regulatorio.",
+    "product": "Producto",
+    "features": "Funcionalidades",
+    "pricing": "Planes y precios",
+    "how": "Cómo funciona",
+    "company": "Empresa",
+    "about": "Nosotros",
+    "team": "Nuestro equipo",
+    "faq": "Preguntas frecuentes",
+    "contact": "Contacto",
+    "location": "Lima, Perú",
+    "legal": "Legal",
+    "social": "Redes Sociales",
+    "developers": "Desarrolladores",
+    "api-docs": "Documentación del API (Swagger)",
+    "api-source": "RESTful API en GitHub"
   },
   "manufacturing": {
     "units": "unidades",
@@ -36,7 +52,8 @@
       "approved": "Aprobada",
       "in-progress": "En curso",
       "on-hold": "En espera",
-      "completed": "Completada"
+      "completed": "Completada",
+      "rejected": "Rechazada"
     },
     "operation-status": {
       "complete": "Completa",
@@ -159,7 +176,13 @@
       "planned-quantity": "Cantidad planificada",
       "approved": "Aprobada",
       "planned-execution": "Ejecución planificada",
-      "not-found": "Ninguna orden coincide con ese código."
+      "not-found": "Ninguna orden coincide con ese código.",
+      "reject": "Rechazar orden",
+      "reject-title": "Rechazar la orden {{code}}",
+      "reject-text": "Una orden rechazada no se aprueba ni se inicia, y no se fabrica ningún lote con ella.",
+      "rejection-reason": "Motivo del rechazo",
+      "reason-error": "Escribe el motivo, de hasta 500 caracteres.",
+      "actions": "Acciones"
     },
     "receipt": {
       "title": "Recepción de materias primas",
@@ -370,15 +393,15 @@
     "no-change": "Elige otro plan o ciclo de facturación para revisar el cambio.",
     "cancellation": "Política de cancelación: el acceso sigue hasta el final del periodo pagado. Exporta los registros antes de cerrar la cuenta.",
     "payment-method": "Medio de pago",
-    "no-card": "Todavía no hay tarjeta registrada. El primer cobro se solicita tras verificar el correo.",
+    "no-card": "Todavía no hay tarjeta registrada. Paga el primer periodo con Niubiz para activar la suscripción.",
     "billing-contact": "Contacto de facturación",
     "states": "Estados del pago",
     "state-declined": "Pago rechazado",
     "state-declined-text": "Niubiz rechazó el cobro. La suscripción queda Pendiente y se muestra el motivo.",
     "state-upgrades": "Sin cambios silenciosos",
     "state-upgrades-text": "Solo los administradores de la organización pueden confirmar cambios de plan.",
-    "state-reminder": "Recordatorio de renovación",
-    "state-reminder-text": "Se envía a {{email}} 7 días antes de cada renovación.",
+    "state-reminder": "Contacto de facturación",
+    "state-reminder-text": "Correo de facturación del laboratorio: {{email}}.",
     "none": "La organización no tiene suscripción."
   },
   "organizations": {
@@ -611,6 +634,19 @@
       "device-duplicate": "Este ID de dispositivo ya está registrado.",
       "calibration-due": "Vencimiento de calibración",
       "calibration-text": "El equipo pasa a No apto para uso automáticamente cuando vence su calibración. No se puede asociar a un lote hasta registrar un certificado nuevo.",
+      "calibration-history": "Historial de calibraciones",
+      "maintenance-history": "Historial de mantenimientos",
+      "date": "Fecha",
+      "certificate": "Certificado",
+      "performed-by": "Realizado por",
+      "next-calibration": "Próxima calibración",
+      "task": "Trabajo realizado",
+      "work-order": "Orden de trabajo",
+      "no-calibrations": "No hay calibraciones registradas.",
+      "no-maintenances": "No hay mantenimientos registrados.",
+      "maintenance-overdue": "Mantenimiento vencido",
+      "save-record": "Guardar registro",
+      "request-error": "No se pudo completar la solicitud: {{details}}",
       "record-calibration": "Registrar calibración",
       "maintenance": "Mantenimiento preventivo",
       "every-90": "cada 90 días",
@@ -897,19 +933,20 @@
       "subtitle": "Completitud de la trazabilidad de los lotes cerrados y tendencias de desviaciones para anticipar observaciones de auditoría.",
       "export": "Exportar indicadores",
       "complete": "Lotes con trazabilidad completa",
-      "complete-note": "{{done}} de {{total}} lotes cerrados · T3 2026",
+      "complete-note": "{{done}} de {{total}} lotes cerrados",
       "missing": "Lotes con registros faltantes",
       "missing-note": "Requieren registros antes de la próxima auditoría",
-      "closed": "Desviaciones cerradas · trimestre",
+      "closed": "Desviaciones · últimos 12 meses",
       "closed-note": "Agrupadas por causa raíz y mes",
       "recurrent": "Causas raíz recurrentes",
-      "recurrent-note": "3 o más veces en el trimestre",
+      "recurrent-note": "3 o más veces en los últimos 12 meses",
       "gaps": "Lotes con registros obligatorios faltantes",
       "gaps-text": "Selecciona un lote para ver qué falta",
       "missing-records": "Registros faltantes",
       "by-cause": "Desviaciones por causa raíz y mes",
-      "by-cause-text": "Desviaciones cerradas · jul – sep 2026",
-      "recurrent-text": "{{cause}} se repitió {{count}} veces este trimestre (≥ 3), por eso se marca como recurrente. CAPA vinculado: CAPA-26009."
+      "by-cause-text": "Desviaciones con causa raíz · {{from}} – {{to}}",
+      "recurrent-text": "{{cause}} se repitió {{count}} veces en los últimos 12 meses (≥ 3), por eso se marca como recurrente.",
+      "recurrent-capa": "CAPA vinculado: {{capa}}."
     },
     "documents": {
       "controlled": "Documento controlado",
@@ -1205,5 +1242,12 @@
       "not-approval": "No es un canal de aprobación",
       "not-approval-text": "Las aprobaciones y liberaciones requieren una firma electrónica en su propia pantalla."
     }
+  },
+  "social": {
+    "linkedin": "DoofPlus en LinkedIn",
+    "github": "DoofPlus en GitHub",
+    "twitter": "DoofPlus en X (Twitter)",
+    "youtube": "DoofPlus en YouTube",
+    "instagram": "DoofPlus en Instagram"
   }
 }

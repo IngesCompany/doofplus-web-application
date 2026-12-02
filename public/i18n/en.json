@@ -7,7 +7,23 @@
   "footer": {
     "copyright": "Copyright © 2026 IngesCompany. All rights reserved.",
     "terms": "Terms of Service",
-    "privacy": "Privacy Policy"
+    "privacy": "Privacy Policy",
+    "tagline": "Pharmaceutical quality management with IoT and regulatory compliance.",
+    "product": "Product",
+    "features": "Features",
+    "pricing": "Pricing Plans",
+    "how": "How it works",
+    "company": "Company",
+    "about": "About Us",
+    "team": "Our Team",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "location": "Lima, Perú",
+    "legal": "Legal",
+    "social": "Social Media",
+    "developers": "Developers",
+    "api-docs": "API documentation (Swagger)",
+    "api-source": "RESTful API on GitHub"
   },
   "manufacturing": {
     "units": "units",
@@ -36,7 +52,8 @@
       "approved": "Approved",
       "in-progress": "In progress",
       "on-hold": "On hold",
-      "completed": "Completed"
+      "completed": "Completed",
+      "rejected": "Rejected"
     },
     "operation-status": {
       "complete": "Complete",
@@ -159,7 +176,13 @@
       "planned-quantity": "Planned quantity",
       "approved": "Approved",
       "planned-execution": "Planned execution",
-      "not-found": "No production order matches that code."
+      "not-found": "No production order matches that code.",
+      "reject": "Reject order",
+      "reject-title": "Reject order {{code}}",
+      "reject-text": "A rejected order is never approved or started, and no batch is produced from it.",
+      "rejection-reason": "Reason for rejection",
+      "reason-error": "Write the reason, up to 500 characters.",
+      "actions": "Actions"
     },
     "receipt": {
       "title": "Raw-material receipt",
@@ -370,15 +393,15 @@
     "no-change": "Choose another plan or billing cycle to review the change.",
     "cancellation": "Cancellation policy: access continues through the end of the paid term. Export records before account closure.",
     "payment-method": "Payment method",
-    "no-card": "No card registered yet. The first charge is requested after email verification.",
+    "no-card": "No card registered yet. Pay the first period with Niubiz to activate the subscription.",
     "billing-contact": "Billing contact",
     "states": "Payment states",
     "state-declined": "Declined payment",
     "state-declined-text": "Niubiz declined the charge. The subscription stays Pending and the reason is shown.",
     "state-upgrades": "No silent upgrades",
     "state-upgrades-text": "Only organization admins can confirm plan changes.",
-    "state-reminder": "Renewal reminder",
-    "state-reminder-text": "Sent to {{email}} 7 days before each renewal.",
+    "state-reminder": "Billing contact",
+    "state-reminder-text": "Billing email of the laboratory: {{email}}.",
     "none": "The organization has no subscription."
   },
   "organizations": {
@@ -611,6 +634,19 @@
       "device-duplicate": "This device ID is already registered.",
       "calibration-due": "Calibration due",
       "calibration-text": "Equipment is marked Not fit for use automatically when its calibration expires. It cannot be associated with a batch until a new calibration certificate is recorded.",
+      "calibration-history": "Calibration history",
+      "maintenance-history": "Maintenance history",
+      "date": "Date",
+      "certificate": "Certificate",
+      "performed-by": "Performed by",
+      "next-calibration": "Next calibration",
+      "task": "Work performed",
+      "work-order": "Work order",
+      "no-calibrations": "No calibrations recorded.",
+      "no-maintenances": "No maintenance records.",
+      "maintenance-overdue": "Maintenance overdue",
+      "save-record": "Save record",
+      "request-error": "The request could not be completed: {{details}}",
       "record-calibration": "Record calibration",
       "maintenance": "Preventive maintenance",
       "every-90": "every 90 days",
@@ -897,19 +933,20 @@
       "subtitle": "Traceability completeness of closed batches and deviation trends to anticipate audit observations.",
       "export": "Export indicators",
       "complete": "Batches with complete traceability",
-      "complete-note": "{{done}} of {{total}} closed batches · Q3 2026",
+      "complete-note": "{{done}} of {{total}} closed batches",
       "missing": "Batches with missing records",
       "missing-note": "Need records before the next audit",
-      "closed": "Deviations closed · quarter",
+      "closed": "Deviations · last 12 months",
       "closed-note": "Grouped by root cause and month",
       "recurrent": "Recurrent root causes",
-      "recurrent-note": "3 or more times in the quarter",
+      "recurrent-note": "3 or more times in the last 12 months",
       "gaps": "Batches with missing mandatory records",
       "gaps-text": "Select a batch to see what is missing",
       "missing-records": "Missing records",
       "by-cause": "Deviations by root cause and month",
-      "by-cause-text": "Closed deviations · Jul – Sep 2026",
-      "recurrent-text": "{{cause}} repeated {{count}} times this quarter (≥ 3), so it is flagged as recurrent. Linked CAPA: CAPA-26009."
+      "by-cause-text": "Deviations with a root cause · {{from}} – {{to}}",
+      "recurrent-text": "{{cause}} repeated {{count}} times in the last 12 months (≥ 3), so it is flagged as recurrent.",
+      "recurrent-capa": "Linked CAPA: {{capa}}."
     },
     "documents": {
       "controlled": "Controlled document",
@@ -1205,5 +1242,12 @@
       "not-approval": "Not an approval channel",
       "not-approval-text": "Approvals and releases require an electronic signature in their own screen."
     }
+  },
+  "social": {
+    "linkedin": "DoofPlus on LinkedIn",
+    "github": "DoofPlus on GitHub",
+    "twitter": "DoofPlus on X (Twitter)",
+    "youtube": "DoofPlus on YouTube",
+    "instagram": "DoofPlus on Instagram"
   }
 }

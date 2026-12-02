@@ -36,6 +36,7 @@ export class EquipmentAssembler implements BaseAssembler<
       nextMaintenance: resource.nextMaintenance,
       maintenanceOwner: resource.maintenanceOwner,
       workOrder: resource.workOrder,
+      maintenanceOverdue: resource.maintenanceOverdue ?? false,
       healthNote: resource.healthNote,
     });
 
@@ -57,6 +58,7 @@ export class EquipmentAssembler implements BaseAssembler<
       nextMaintenance: entity.nextMaintenance,
       maintenanceOwner: entity.maintenanceOwner,
       workOrder: entity.workOrder,
+      maintenanceOverdue: entity.maintenanceOverdue,
       healthNote: entity.healthNote,
     }) as EquipmentResource;
 }

@@ -8,6 +8,8 @@ import {ManufacturingStore} from '../../../application/manufacturing.store';
 import {MatCard} from '@angular/material/card';
 import {MatButton} from '@angular/material/button';
 import {MatTableModule} from '@angular/material/table';
+import {MatDialog} from '@angular/material/dialog';
+import {RejectOrderDialog, RejectOrderDialogData} from '../../components/reject-order-dialog/reject-order-dialog';
 
 /**
  * Production order: manufacturing execution, effective master formula and order context.
@@ -20,6 +22,7 @@ import {MatTableModule} from '@angular/material/table';
 })
 export class OrderDetail {
   protected readonly store = inject(ManufacturingStore);
+  private readonly dialog = inject(MatDialog);
 
   /**
    * Order code from the route.
@@ -65,6 +68,24 @@ export class OrderDetail {
    */
   protected toneOf(status: string): string {
     return ({complete: 'chip-success', 'on-hold': 'chip-danger', 'in-progress': 'chip-teal'} as Record<string, string>)[status] ?? 'chip-neutral';
+  }
+
+  /**
+   * Color of the order status chip.
+   * @param status - Order status.
+   */
+  protected orderToneOf(status: string): string {
+    return status === 'on-hold' || status === 'rejected' ? 'chip-danger' : status === 'planned' ? 'chip-neutral' : 'chip-success';
+  }
+
+  /**
+   * Opens the dialog that rejects the planned order with its reason.
+   */
+  protected openReject(): void {
+    const order = this.order();
+    if (!order || order.status !== 'planned') return;
+    this.dialog.open<RejectOrderDialog, RejectOrderDialogData, boolean>(RejectOrderDialog,
+      {width: '520px', maxWidth: 'calc(100vw - 32px)', data: {orderId: order.id, code: order.code}});
   }
 
   /**

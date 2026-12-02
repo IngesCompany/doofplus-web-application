@@ -5,6 +5,8 @@ import {Equipment} from '../domain/model/equipment.entity';
 import {Sensor} from '../domain/model/sensor.entity';
 import {Reading} from '../domain/model/reading.entity';
 import {Alert} from '../domain/model/alert.entity';
+import { EquipmentCalibration } from '../domain/model/equipment-calibration.entity';
+import { EquipmentMaintenance } from '../domain/model/equipment-maintenance.entity';
 
 /**
  * Reason why equipment cannot be associated with a batch.
@@ -22,12 +24,25 @@ export class MonitoringStore {
   private readonly sensorsSignal = signal<Sensor[]>([]);
   private readonly readingsSignal = signal<Reading[]>([]);
   private readonly alertsSignal = signal<Alert[]>([]);
+  private readonly calibrationsSignal = signal<EquipmentCalibration[]>([]);
+  private readonly maintenancesSignal = signal<EquipmentMaintenance[]>([]);
   private readonly errorSignal = signal<string | null>(null);
+  private historyEquipmentId: number | null = null;
 
   readonly equipment = this.equipmentSignal.asReadonly();
   readonly sensors = this.sensorsSignal.asReadonly();
   readonly readings = this.readingsSignal.asReadonly();
   readonly alerts = this.alertsSignal.asReadonly();
+  readonly calibrations = computed(() =>
+    [...this.calibrationsSignal()].sort((a, b) =>
+      b.calibrationDate.localeCompare(a.calibrationDate),
+    ),
+  );
+  readonly maintenances = computed(() =>
+    [...this.maintenancesSignal()].sort((a, b) =>
+      b.maintenanceDate.localeCompare(a.maintenanceDate),
+    ),
+  );
   readonly error = this.errorSignal.asReadonly();
 
   /** Alerts that are not closed, critical first. */
@@ -126,28 +141,62 @@ export class MonitoringStore {
   };
 
   /**
-   * Records a new calibration: the equipment becomes fit for use for one more year.
-   * @param equipment - Calibrated equipment.
+   * Loads both histories for the equipment currently selected in the view.
+   * @param id - Equipment identifier.
    */
-  recordCalibration = (equipment: Equipment): void => {
-    const due = new Date();
-    due.setFullYear(due.getFullYear() + 1);
-    equipment.calibrationStatus = 'fit';
-    equipment.calibrationDue = due.toISOString().slice(0, 10);
-    equipment.certificate = `CAL-${equipment.code.split('-').pop()}-${due.toISOString().slice(2, 4)}${due.toISOString().slice(5, 7)}`;
-    this.saveEquipment(equipment);
+  loadEquipmentHistory = (id: number): void => {
+    this.historyEquipmentId = id;
+    this.calibrationsSignal.set([]);
+    this.maintenancesSignal.set([]);
+    this.errorSignal.set(null);
+    this.monitoringApi.getCalibrations(id).subscribe({
+      next: items => {
+        if (this.historyEquipmentId === id) this.calibrationsSignal.set(items);
+      },
+      error: err => {
+        if (this.historyEquipmentId === id) {
+          this.errorSignal.set(this.formatError(err, 'Failed to load calibrations'));
+        }
+      }
+    });
+    this.monitoringApi.getMaintenances(id).subscribe({
+      next: items => {
+        if (this.historyEquipmentId === id) this.maintenancesSignal.set(items);
+      },
+      error: err => {
+        if (this.historyEquipmentId === id) {
+          this.errorSignal.set(this.formatError(err, 'Failed to load maintenances'));
+        }
+      }
+    });
   };
 
-  /**
-   * Records preventive maintenance: the next one is scheduled 90 days later.
-   * @param equipment - Maintained equipment.
-   */
-  recordMaintenance = (equipment: Equipment): void => {
-    const next = new Date();
-    next.setDate(next.getDate() + 90);
-    equipment.nextMaintenance = next.toISOString().slice(0, 10);
-    equipment.workOrder = '';
-    this.saveEquipment(equipment);
+  /** Records a calibration and refreshes the selected equipment's history. */
+  recordCalibration = (id: number, data: Omit<EquipmentCalibration, 'id'>): void => {
+    this.monitoringApi.recordCalibration(id, data).subscribe({
+      next: () => {
+        if (this.historyEquipmentId === id) this.loadEquipmentHistory(id);
+      },
+      error: err => {
+        if (this.historyEquipmentId === id) {
+          this.errorSignal.set(this.formatError(err, 'Failed to record calibration'));
+        }
+      }
+    });
+  };
+
+  /** Records maintenance and refreshes the selected equipment's history. */
+  recordMaintenance = (id: number, data: Omit<EquipmentMaintenance, 'id'>): void => {
+    this.monitoringApi.recordMaintenance(id, data).subscribe({
+      next: () => {
+        if (this.historyEquipmentId === id) this.loadEquipmentHistory(id);
+      },
+      error: err => {
+        if (this.historyEquipmentId === id) {
+          this.errorSignal.set(this.formatError(err, 'Failed to record maintenance'));
+        }
+      }
+    });
   };
 
   /**

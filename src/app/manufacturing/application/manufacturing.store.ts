@@ -1,5 +1,5 @@
 import {computed, inject, Injectable, Signal, signal, WritableSignal} from '@angular/core';
-import {Observable, switchMap, tap} from 'rxjs';
+import {catchError, map, Observable, switchMap, tap, throwError} from 'rxjs';
 import {BatchWithEvents, ManufacturingApi, OrderWithOperations} from '../infrastructure/manufacturing-api';
 import {Product} from '../domain/model/product.entity';
 import {MasterFormula} from '../domain/model/master-formula.entity';
@@ -177,6 +177,18 @@ export class ManufacturingStore {
   };
 
   /**
+   * Rejects a planned production order with its reason. The order changes only when the platform accepts it.
+   * @param orderId - Identifier of the order.
+   * @param reason - Why the order is rejected.
+   * @returns Stream that completes with the rejected order, or fails with the message of the platform.
+   */
+  rejectOrder = (orderId: number, reason: string): Observable<ProductionOrder> =>
+    this.manufacturingApi.rejectProductionOrder(orderId, reason).pipe(
+      tap(updated => this.replaceOrder(updated)),
+      map(updated => updated.order),
+      catchError(err => throwError(() => this.problemMessage(err, 'Failed to reject the production order'))));
+
+  /**
    * Completes the next pending operation of an order. Not allowed while an operation is on hold.
    * @param orderId - Identifier of the order.
    */
@@ -278,6 +290,12 @@ export class ManufacturingStore {
    * @param fallback - Default message when details are unavailable.
    * @returns Normalized message.
    */
+  private problemMessage = (error: unknown, fallback: string): string => {
+    // The platform answers a ProblemDetail: "details" says why a value is invalid, "detail" says what failed.
+    const problem = (error as {error?: {detail?: string; details?: string}})?.error;
+    return problem?.details ?? problem?.detail ?? this.formatError(error, fallback);
+  };
+
   private formatError = (error: unknown, fallback: string): string =>
     error instanceof Error ? error.message : fallback;
 }

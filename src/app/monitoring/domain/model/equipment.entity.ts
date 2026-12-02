@@ -60,6 +60,11 @@ export class Equipment implements BaseEntity {
   #workOrder: string;
 
   /**
+   * Whether the equipment's preventive maintenance is overdue.
+   */
+  #maintenanceOverdue: boolean;
+
+  /**
    * Short note about the current condition.
    */
   #healthNote: string;
@@ -80,6 +85,7 @@ export class Equipment implements BaseEntity {
     nextMaintenance: string;
     maintenanceOwner: string;
     workOrder: string;
+    maintenanceOverdue: boolean;
     healthNote: string;
   }) {
     this.#id = equipment.id;
@@ -93,6 +99,7 @@ export class Equipment implements BaseEntity {
     this.#nextMaintenance = equipment.nextMaintenance;
     this.#maintenanceOwner = equipment.maintenanceOwner;
     this.#workOrder = equipment.workOrder;
+    this.#maintenanceOverdue = equipment.maintenanceOverdue;
     this.#healthNote = equipment.healthNote;
   }
 
@@ -171,6 +178,13 @@ export class Equipment implements BaseEntity {
   }
   set workOrder(value: string) {
     this.#workOrder = value;
+  }
+
+  get maintenanceOverdue(): boolean {
+    return this.#maintenanceOverdue;
+  }
+  set maintenanceOverdue(value: boolean) {
+    this.#maintenanceOverdue = value;
   }
 
   get healthNote(): string {
