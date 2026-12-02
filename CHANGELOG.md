@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Subscriptions no longer show «Auto-renew enabled»: the subscription renews with the payment of the next period, and a cancelled one keeps access until the end of the paid period.
+
 ## [3.0.0] - 2026-12-01
 ### Changed
 - **BREAKING:** the Web Application works only with the DoofPlus Platform 3.x (plural sub-resources, subscriptions activated only by a payment and the plan catalog loaded by the platform). Earlier versions of the platform and the Fake API are no longer supported.
