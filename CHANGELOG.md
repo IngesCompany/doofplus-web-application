@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-01
+### Changed
+- **BREAKING:** the Web Application works only with the DoofPlus Platform 3.x (plural sub-resources, subscriptions activated only by a payment and the plan catalog loaded by the platform). Earlier versions of the platform and the Fake API are no longer supported.
+- Version 3.0.0 is the Sprint 4 version of the Web Application agreed with the course; it publishes the changes of 1.5.0.
+
 ## [1.5.0] - 2026-12-01
 ### Added
 - The registration of an organization starts with the plan and billing cycle chosen in the Plans section of the Website (`/register?plan=enterprise&billing=annual`).
