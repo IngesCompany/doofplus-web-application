@@ -14,7 +14,7 @@ import {WorkspaceEnvironment, workspaceEnvironments} from '../../shared/presenta
 /**
  * Step of the sign-in flow shown by the sign-in form.
  */
-export type SignInStep = 'credentials' | 'invalid-credentials' | 'two-factor' | 'invalid-code' | 'not-authorized';
+export type SignInStep = 'credentials' | 'invalid-credentials' | 'account-locked' | 'two-factor' | 'invalid-code' | 'not-authorized';
 
 const SESSION_KEY = 'doofplus-session';
 
@@ -138,7 +138,7 @@ export class IamStore {
     if (result.status === 'invalid-two-factor-code') return this.signInStepSignal.set('invalid-code');
     if (result.status !== 'signed-in') {
       this.pendingCredentials = null;
-      return this.signInStepSignal.set('invalid-credentials');
+      return this.signInStepSignal.set(result.status === 'account-locked' ? 'account-locked' : 'invalid-credentials');
     }
     const user = result.user;
     if (user.environment !== this.requestedEnvironmentSignal()) {
@@ -189,20 +189,25 @@ export class IamStore {
     router.navigate(['/sign-in']).then();
   };
 
+  clearError = (): void => this.errorSignal.set(null);
   /**
    * Loads users, profiles and invitations for the administration pages.
    */
   loadDirectory = (): void => {
+    const organizationId = this.currentUser()?.organizationId ?? 0;
     this.loadingSignal.set(true);
     this.iamApi.getUsers().subscribe({
-      next: users => { this.usersSignal.set(users); this.loadingSignal.set(false); },
+      next: users => {
+        this.usersSignal.set(organizationId ? users.filter(user => user.organizationId === organizationId) : users);
+        this.loadingSignal.set(false);
+      },
       error: err => { this.errorSignal.set(this.formatError(err, 'Failed to load users')); this.loadingSignal.set(false); }
     });
     this.iamApi.getRoleProfiles().subscribe({
       next: profiles => this.roleProfilesSignal.set(profiles),
       error: err => this.errorSignal.set(this.formatError(err, 'Failed to load profiles'))
     });
-    this.iamApi.getInvitations(this.currentUser()?.organizationId ?? 0).subscribe({
+    this.iamApi.getInvitations(organizationId).subscribe({
       next: invitations => this.invitationsSignal.set(invitations),
       error: err => this.errorSignal.set(this.formatError(err, 'Failed to load invitations'))
     });
@@ -215,6 +220,7 @@ export class IamStore {
    */
   addInvitation = (invitation: Invitation, router: Router): void => {
     this.loadingSignal.set(true);
+    this.errorSignal.set(null);
     invitation.organizationId = this.currentUser()?.organizationId ?? 0;
     this.iamApi.createInvitation(invitation).subscribe({
       next: created => {
@@ -295,4 +301,6 @@ export class IamStore {
    */
   private formatError = (error: unknown, fallback: string): string =>
     error instanceof Error ? error.message : fallback;
+
+
 }

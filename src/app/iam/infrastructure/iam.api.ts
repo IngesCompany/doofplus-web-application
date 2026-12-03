@@ -17,13 +17,15 @@ import {InvitationAssembler} from './invitation-assembler';
 /**
  * Outcome of a sign-in request to the DoofPlus Platform.
  * The platform answers 401 with the reason in the details of the problem: invalid-credentials,
- * two-factor-required (the password is right; send the code in a second request) or invalid-two-factor-code.
+ * two-factor-required (the password is right; send the code in a second request), invalid-two-factor-code or
+ * account-locked (five wrong passwords or codes in a row lock the account for 15 minutes).
  */
 export type SignInResult =
   | { status: 'signed-in'; user: User; token: string }
   | { status: 'two-factor-required' }
   | { status: 'invalid-credentials' }
-  | { status: 'invalid-two-factor-code' };
+  | { status: 'invalid-two-factor-code' }
+  | { status: 'account-locked' };
 
 /**
  * Infrastructure facade for the IAM endpoints: authentication, users, profiles and invitations.
@@ -45,7 +47,7 @@ export class IamApi extends BaseApi {
    * Signs in with the DoofPlus Platform.
    * @param email - Work email of the user.
    * @param password - Password of the user.
-   * @param twoFactorCode - Six-digit code of the authenticator app; omitted in the first step.
+   * @param twoFactorCode - Six-digit personal verification code; omitted in the first step.
    * @returns Stream with the outcome; the user and its JWT when the sign-in succeeds.
    */
   signIn = (email: string, password: string, twoFactorCode?: string): Observable<SignInResult> =>
@@ -60,6 +62,7 @@ export class IamApi extends BaseApi {
           const reason = error.error?.details ?? error.error?.detail;
           if (reason === 'two-factor-required') return of({status: 'two-factor-required' as const});
           if (reason === 'invalid-two-factor-code') return of({status: 'invalid-two-factor-code' as const});
+          if (reason === 'account-locked') return of({status: 'account-locked' as const});
           return of({status: 'invalid-credentials' as const});
         }
         return throwError(() => new Error('Failed to sign in'));
@@ -103,5 +106,20 @@ export class IamApi extends BaseApi {
    * @param invitation - The invitation to send.
    * @returns Stream with the created invitation.
    */
-  createInvitation = (invitation: Invitation): Observable<Invitation> => this.invitationsEndpoint.create(invitation);
+  createInvitation = (invitation: Invitation): Observable<Invitation> =>
+      this.http.post<InvitationResource>(
+          this.invitationsUrl,
+          this.invitationAssembler.toResourceFromEntity(invitation)
+      ).pipe(
+          map(resource => this.invitationAssembler.toEntityFromResource(resource)),
+          catchError((error: unknown) => {
+            if (error instanceof HttpErrorResponse) {
+              const details = error.error?.details ?? error.error?.detail;
+              if (typeof details === 'string' && details.trim()) {
+                return throwError(() => new Error(details));
+              }
+            }
+            return throwError(() => new Error('Failed to send the invitation'));
+          })
+      );
 }

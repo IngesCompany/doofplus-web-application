@@ -64,6 +64,16 @@
         <h1>{{ 'iam.sign-in.title' | translate: {environment: ('environments.' + selected() + '.name' | translate)} }}</h1>
         <p class="muted">{{ 'iam.sign-in.subtitle' | translate }}</p>
 
+          @if (created()) {
+              <div class="alert alert-info" role="status">
+                  <mat-icon>check_circle</mat-icon>
+                  <div>
+                      <strong>{{ 'iam.accept-invitation.created-title' | translate }}</strong>
+                      <p>{{ 'iam.accept-invitation.created-text' | translate: {email: created()} }}</p>
+                  </div>
+              </div>
+          }
+
         @if (store.signInStep() === 'invalid-credentials') {
           <div class="alert alert-danger" role="alert">
             <mat-icon>error_outline</mat-icon>
@@ -71,6 +81,12 @@
               <strong>{{ 'iam.sign-in.invalid-title' | translate }}</strong>
               <p>{{ 'iam.sign-in.invalid-text' | translate }}</p>
             </div>
+          </div>
+        }
+        @if (store.signInStep() === 'account-locked') {
+          <div class="alert alert-danger" role="alert">
+            <mat-icon>lock_clock</mat-icon>
+            <div><strong>{{ 'iam.sign-in.account-locked' | translate }}</strong></div>
           </div>
         }
 

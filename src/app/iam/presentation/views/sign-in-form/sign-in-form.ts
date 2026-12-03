@@ -46,6 +46,11 @@ export class SignInForm extends BaseForm implements OnInit {
    */
   readonly environment = input<string>('qa');
 
+
+  /**
+   * Email of an invited account that was just created (`?created=`).
+   */
+  readonly created = input<string | undefined>();
   /**
    * Environment selected in the route, validated.
    */

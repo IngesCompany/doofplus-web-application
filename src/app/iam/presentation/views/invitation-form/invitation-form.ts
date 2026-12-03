@@ -12,6 +12,7 @@ import {MatOption, MatSelect} from '@angular/material/select';
 import {BaseForm} from '../../../../shared/presentation/components/base-form/base-form';
 import {PageHeader} from '../../../../shared/presentation/components/page-header/page-header';
 import {IamStore} from '../../../application/iam.store';
+import {SubscriptionsStore} from '../../../../subscriptions/application/subscriptions.store';
 import {Invitation} from '../../../domain/model/invitation.entity';
 
 /**
@@ -38,6 +39,12 @@ import {Invitation} from '../../../domain/model/invitation.entity';
 })
 export class InvitationForm extends BaseForm implements OnInit {
   protected readonly store = inject(IamStore);
+  private readonly subscriptionsStore = inject(SubscriptionsStore);
+
+  /**
+   * Users allowed by the plan of the subscription; 0 or unknown means unlimited.
+   */
+  protected readonly userLimit = computed(() => this.subscriptionsStore.currentPlan()?.userLimit ?? 0);
   private readonly router = inject(Router);
 
   /**
@@ -88,13 +95,17 @@ export class InvitationForm extends BaseForm implements OnInit {
    * Loads users, profiles and invitations to validate the email and preview permissions.
    */
   ngOnInit(): void {
+    this.store.clearError();
     if (!this.store.roleProfiles().length) this.store.loadDirectory();
+    const organizationId = this.store.currentUser()?.organizationId;
+    if (organizationId && !this.subscriptionsStore.subscription()) this.subscriptionsStore.loadForOrganization(organizationId);
   }
 
   /**
    * Sends the invitation when the form is valid and the email is new.
    */
   protected submit(): void {
+    this.store.clearError();
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;

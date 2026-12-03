@@ -1,0 +1,87 @@
+<section class="sign-in" [class]="'accent-' + profile().accent">
+    <aside class="panel">
+        <app-environment-icon [environment]="targetEnvironment()" [inverse]="true"/>
+        <p class="panel-label">{{ 'environments.' + targetEnvironment() + '.label' | translate }}</p>
+        <h2>{{ 'environments.' + targetEnvironment() + '.headline' | translate }}</h2>
+        <p class="panel-text">{{ 'environments.' + targetEnvironment() + '.description' | translate }}</p>
+        <ul>
+            @for (feature of profile().features; track feature) {
+                <li><mat-icon>check_circle</mat-icon>{{ 'environments.features.' + feature | translate }}</li>
+            }
+        </ul>
+        <p class="panel-note">{{ 'iam.sign-in.access-note' | translate }}</p>
+    </aside>
+
+    <mat-card appearance="outlined" class="form-card">
+    <span class="role-chip">
+      <app-environment-icon [environment]="targetEnvironment()" size="small"/>
+        {{ normalizedRole() ? ('roles.' + normalizedRole() | translate) : ('environments.' + targetEnvironment() + '.role' | translate) }}
+    </span>
+
+        <h1>{{ 'iam.accept-invitation.title' | translate }}</h1>
+        <p class="muted">{{ 'iam.accept-invitation.subtitle' | translate }}</p>
+
+        @if (!hasValidParams()) {
+            <div class="alert alert-danger" role="alert">
+                <mat-icon>error_outline</mat-icon>
+                <div><p>{{ 'iam.accept-invitation.invalid-link' | translate }}</p></div>
+            </div>
+        }
+
+        @if (errorMessage()) {
+            <div class="alert alert-danger" role="alert">
+                <mat-icon>error_outline</mat-icon>
+                <div><p>{{ errorMessage() }}</p></div>
+            </div>
+        }
+
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+            <label class="field-label" for="inviteName">{{ 'iam.invite.full-name' | translate }}</label>
+            <mat-form-field appearance="outline">
+                <input matInput id="inviteName" [value]="displayName()" readonly>
+            </mat-form-field>
+
+            <label class="field-label" for="inviteEmail">{{ 'iam.sign-in.email' | translate }}</label>
+            <mat-form-field appearance="outline">
+                <input matInput id="inviteEmail" type="email" [value]="normalizedEmail()" readonly>
+            </mat-form-field>
+
+            <label class="field-label" for="inviteRole">{{ 'iam.users.profile' | translate }}</label>
+            <mat-form-field appearance="outline">
+                <input matInput id="inviteRole" [value]="normalizedRole() ? ('roles.' + normalizedRole() | translate) : ''" readonly>
+            </mat-form-field>
+
+            <label class="field-label" for="password">{{ 'iam.sign-in.password' | translate }} *</label>
+            <mat-form-field appearance="outline" [class.invalid]="isInvalid('password')">
+                <input matInput id="password" [type]="showPassword() ? 'text' : 'password'" formControlName="password" autocomplete="new-password">
+                <button mat-icon-button matSuffix type="button" (click)="showPassword.set(!showPassword())"
+                        [attr.aria-label]="(showPassword() ? 'iam.sign-in.hide-password' : 'iam.sign-in.show-password') | translate">
+                    <mat-icon>{{ showPassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+                </button>
+                <mat-error>{{ 'organizations.registration.password-rule' | translate }}</mat-error>
+            </mat-form-field>
+            <p class="small muted">{{ 'organizations.registration.password-rule' | translate }}</p>
+
+            <label class="field-label" for="confirmPassword">{{ 'iam.accept-invitation.confirm-password' | translate }} *</label>
+            <mat-form-field appearance="outline" [class.invalid]="isInvalid('confirmPassword') || hasPasswordMismatch()">
+                <input matInput id="confirmPassword" [type]="showConfirmPassword() ? 'text' : 'password'" formControlName="confirmPassword" autocomplete="new-password">
+                <button mat-icon-button matSuffix type="button" (click)="showConfirmPassword.set(!showConfirmPassword())"
+                        [attr.aria-label]="(showConfirmPassword() ? 'iam.sign-in.hide-password' : 'iam.sign-in.show-password') | translate">
+                    <mat-icon>{{ showConfirmPassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+                </button>
+                <mat-error>{{ 'iam.accept-invitation.confirm-password-error' | translate }}</mat-error>
+            </mat-form-field>
+            @if (hasPasswordMismatch()) {
+                <p class="code-error" role="alert">{{ 'iam.accept-invitation.mismatch-error' | translate }}</p>
+            }
+
+            <button mat-flat-button type="submit" class="submit" [disabled]="submitting() || !hasValidParams()">
+                {{ 'iam.accept-invitation.submit' | translate }}
+            </button>
+        </form>
+
+        <div class="links">
+            <p><strong>{{ 'iam.accept-invitation.already-have-account' | translate }}</strong> <a [routerLink]="['/sign-in', targetEnvironment()]">{{ 'iam.selection.overline' | translate }} →</a></p>
+        </div>
+    </mat-card>
+</section>
