@@ -137,6 +137,7 @@ export class OrganizationRegistration extends BaseForm implements OnInit, LeaveC
    */
   ngOnInit(): void {
     this.store.resetRegistration();
+    if (!this.subscriptionsStore.plans().length) this.subscriptionsStore.loadPlans();
     const plan = this.plan();
     const billing = this.billing();
     if (plan && /^[a-z][a-z0-9-]{1,40}$/.test(plan)) this.form.controls.planKey.setValue(plan);

@@ -1,4 +1,5 @@
 import {computed, inject, Injectable, signal} from '@angular/core';
+import {retry} from 'rxjs';
 import {SubscriptionsApi} from '../infrastructure/subscriptions-api';
 import {Plan} from '../domain/model/plan.entity';
 import {Subscription} from '../domain/model/subscription.entity';
@@ -15,6 +16,7 @@ export class SubscriptionsStore {
   private readonly subscriptionSignal = signal<Subscription | null>(null);
   private readonly invoicesSignal = signal<Invoice[]>([]);
   private readonly loadingSignal = signal<boolean>(false);
+  private readonly plansLoadingSignal = signal<boolean>(false);
   private readonly errorSignal = signal<string | null>(null);
 
   /**
@@ -57,18 +59,38 @@ export class SubscriptionsStore {
   readonly error = this.errorSignal.asReadonly();
 
   /**
+   * Whether the plans are loading.
+   */
+  readonly plansLoading = this.plansLoadingSignal.asReadonly();
+
+  /**
    * Creates the store and loads the plans, which are public.
    */
   constructor() {
-    this.subscriptionsApi.getPlans().subscribe({
+    this.loadPlans();
+  }
+
+  /**
+   * Loads the plans. While the API is starting it answers with errors, so the request is retried
+   * every 10 seconds for up to 3 minutes before the error is shown.
+   */
+  loadPlans = (): void => {
+    if (this.plansLoadingSignal()) return;
+    this.plansLoadingSignal.set(true);
+    this.subscriptionsApi.getPlans().pipe(retry({count: 18, delay: 10000})).subscribe({
       next: plans => {
         this.plansSignal.set(plans);
+        this.plansLoadingSignal.set(false);
+        this.errorSignal.set(null);
         const subscription = this.subscriptionSignal();
         if (subscription) this.setSubscription(subscription);
       },
-      error: err => this.errorSignal.set(this.formatError(err, 'Failed to load plans'))
+      error: err => {
+        this.plansLoadingSignal.set(false);
+        this.errorSignal.set(this.formatError(err, 'Failed to load plans'));
+      }
     });
-  }
+  };
 
   /**
    * Loads the subscription of an organization; its invoices come with it.

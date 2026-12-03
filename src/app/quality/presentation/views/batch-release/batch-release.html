@@ -55,7 +55,8 @@
         <div class="field"><mat-form-field appearance="outline"><mat-label>{{ 'quality.release.meaning' | translate }}</mat-label><input matInput type="text" [value]="'quality.release.meaning-value' | translate" disabled>
           <small class="muted">{{ 'quality.release.meaning-fixed' | translate }}</small></mat-form-field></div>
         <div class="field"><mat-form-field appearance="outline"><mat-label>{{ 'quality.release.password' | translate }}</mat-label><input matInput type="password" [formControl]="password" autocomplete="current-password"></mat-form-field>
-@if (result() === 'invalid-password') { <p class="field-error">{{ 'quality.release.wrong-password' | translate }}</p> }</div>
+@if (result() === 'invalid-password') { <p class="field-error">{{ 'quality.release.wrong-password' | translate }}</p> }
+@if (result() === 'failed') { <p class="field-error">{{ 'quality.release.failed' | translate: {reason: manufacturingStore.error()} }}</p> }</div>
         <p class="small muted">{{ 'quality.release.record' | translate }}: <strong>{{ code() }} · {{ 'quality.release.release-record' | translate }}</strong></p>
         @if (!canSign()) { <p class="field-error">{{ 'quality.release.no-privilege' | translate }}</p> }
         <button mat-flat-button type="button" class="block" (click)="sign()" [disabled]="!ready() || !canSign() || batch()?.status === 'released'">

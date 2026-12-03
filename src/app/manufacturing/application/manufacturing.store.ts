@@ -207,16 +207,21 @@ export class ManufacturingStore {
    * Releases a batch whose release was requested, after the QA electronic signature.
    * @param batchCode - Code of the batch.
    * @param releasedBy - Who signs the release.
+   * @param onResult - Called with true when the API released the batch, false otherwise.
    */
-  releaseBatch = (batchCode: string, releasedBy = 'QA electronic signature'): void => {
+  releaseBatch = (batchCode: string, releasedBy = 'QA electronic signature', onResult?: (released: boolean) => void): void => {
     const batch = this.batchByCode(batchCode)();
-    if (!batch) return;
+    if (!batch) return onResult?.(false);
     this.manufacturingApi.releaseBatch(batch, releasedBy, this.ordersSignal()).subscribe({
       next: released => {
         this.batchesSignal.update(items => items.map(item => item.id === released.batch.id ? released.batch : item));
         this.replaceEvents(released);
+        onResult?.(true);
       },
-      error: err => this.errorSignal.set(this.formatError(err, 'Failed to release the batch'))
+      error: err => {
+        this.errorSignal.set(this.problemMessage(err, 'Failed to release the batch'));
+        onResult?.(false);
+      }
     });
   };
 
