@@ -189,6 +189,7 @@ export class IamStore {
     router.navigate(['/sign-in']).then();
   };
 
+  clearError = (): void => this.errorSignal.set(null);
   /**
    * Loads users, profiles and invitations for the administration pages.
    */
@@ -215,6 +216,7 @@ export class IamStore {
    */
   addInvitation = (invitation: Invitation, router: Router): void => {
     this.loadingSignal.set(true);
+    this.errorSignal.set(null);
     invitation.organizationId = this.currentUser()?.organizationId ?? 0;
     this.iamApi.createInvitation(invitation).subscribe({
       next: created => {
@@ -295,4 +297,6 @@ export class IamStore {
    */
   private formatError = (error: unknown, fallback: string): string =>
     error instanceof Error ? error.message : fallback;
+
+
 }

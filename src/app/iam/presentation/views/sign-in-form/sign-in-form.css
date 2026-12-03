@@ -121,8 +121,12 @@ form {
   margin-top: 12px;
 }
 
-.alert .mat-icon {
+.alert-danger .mat-icon {
   color: var(--danger);
+}
+
+.alert-info .mat-icon {
+  color: var(--teal);
 }
 
 .alert p {

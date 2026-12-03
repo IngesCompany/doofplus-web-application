@@ -88,6 +88,7 @@ export class InvitationForm extends BaseForm implements OnInit {
    * Loads users, profiles and invitations to validate the email and preview permissions.
    */
   ngOnInit(): void {
+    this.store.clearError();
     if (!this.store.roleProfiles().length) this.store.loadDirectory();
   }
 
@@ -95,6 +96,7 @@ export class InvitationForm extends BaseForm implements OnInit {
    * Sends the invitation when the form is valid and the email is new.
    */
   protected submit(): void {
+    this.store.clearError();
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;

@@ -8,7 +8,7 @@
     <div><p class="value">{{ store.users().length }}</p><p class="stat-label">{{ 'iam.invite.active-users' | translate }}</p></div>
     <div><p class="value"><mat-icon>all_inclusive</mat-icon></p><p class="stat-label">{{ 'iam.invite.user-limit' | translate }}</p></div>
     <div><p class="value">{{ store.pendingInvitations().length }}</p><p class="stat-label">{{ 'iam.invite.pending' | translate }}</p></div>
-    <div><p class="value">7 {{ 'iam.invite.days' | translate }}</p><p class="stat-label">{{ 'iam.invite.expiry' | translate }}</p></div>
+      <div><p class="value">7 {{ 'iam.invite.days' | translate }}</p><p class="stat-label">{{ 'iam.invite.expiry' | translate }}</p></div>
   </mat-card>
 
   <div class="columns">
@@ -56,6 +56,9 @@
         @if (selectedProfile(); as profile) {
           <p class="restriction"><mat-icon>warning_amber</mat-icon>{{ ('iam.users.permissions.' + normalizeKey(profile.restriction)) | translate }}</p>
         }
+          @if (store.error()) {
+              <p class="duplicate" role="alert"><mat-icon>error_outline</mat-icon>{{ store.error() }}</p>
+          }
         <div class="row actions">
           <button mat-flat-button type="submit" [disabled]="store.loading()">{{ 'iam.invite.send' | translate }}</button>
           <a routerLink="/administration/users">{{ 'iam.invite.cancel' | translate }} →</a>
