@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [3.2.0] - 2026-12-03
 ### Added
 - IAM: accept-invitation screen (`/sign-in/accept-invitation`) for invited members to set a password and create their account, and display of API 422 plan user-limit errors on the invitation form.
 - IAM: the sign-in shows that the account is locked for 15 minutes after five wrong passwords or codes in a row (`account-locked` from the platform), and the hint of the code says so again.
