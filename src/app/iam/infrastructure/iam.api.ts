@@ -103,5 +103,20 @@ export class IamApi extends BaseApi {
    * @param invitation - The invitation to send.
    * @returns Stream with the created invitation.
    */
-  createInvitation = (invitation: Invitation): Observable<Invitation> => this.invitationsEndpoint.create(invitation);
+  createInvitation = (invitation: Invitation): Observable<Invitation> =>
+      this.http.post<InvitationResource>(
+          this.invitationsUrl,
+          this.invitationAssembler.toResourceFromEntity(invitation)
+      ).pipe(
+          map(resource => this.invitationAssembler.toEntityFromResource(resource)),
+          catchError((error: unknown) => {
+            if (error instanceof HttpErrorResponse) {
+              const details = error.error?.details ?? error.error?.detail;
+              if (typeof details === 'string' && details.trim()) {
+                return throwError(() => new Error(details));
+              }
+            }
+            return throwError(() => new Error('Failed to send the invitation'));
+          })
+      );
 }
