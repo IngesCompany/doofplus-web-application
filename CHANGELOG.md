@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.3.0] - 2026-12-03
 ### Added
 - IAM: the organization registration and the accept-invitation screen ask for the six-digit personal verification code of the new account, which the platform asks at every sign-in after the password (two-factor authentication, US06).
 
