@@ -480,7 +480,7 @@
       "notifications": "Preferencias de notificación",
       "notifications-text": "Cómo te avisa DoofPlus de tareas, desviaciones críticas y alertas IoT",
       "email-notifications": "Notificaciones por correo",
-      "email-notifications-text": "Guarda si quieres recibir por correo las desviaciones críticas, las solicitudes de aprobación y las decisiones de liberación.",
+      "email-notifications-text": "Las alertas y tareas se ven dentro de DoofPlus.",
       "in-app": "Notificaciones en la app",
       "in-app-text": "Las tareas y alertas aparecen en la campana de notificaciones y en tu bandeja de tareas.",
       "language": "Idioma",
@@ -731,6 +731,22 @@
       "register": "Registra tu organización",
       "questions": "¿Dudas sobre DoofPlus?"
     },
+
+    "accept-invitation": {
+      "title": "Aceptar invitación",
+      "subtitle": "Define una contraseña para crear tu cuenta y unirte a tu laboratorio.",
+      "confirm-password": "Confirmar contraseña",
+      "confirm-password-error": "Confirma tu contraseña.",
+      "mismatch-error": "Las contraseñas no coinciden.",
+      "submit": "Crear mi cuenta",
+      "already-have-account": "¿Ya tienes una cuenta?",
+      "invalid-link": "Este enlace de invitación está incompleto. Pídele a tu administrador que lo vuelva a enviar.",
+      "error-conflict": "Ya existe una cuenta con este correo. Inicia sesión con tus credenciales.",
+      "error-forbidden": "No hay una invitación pendiente para este correo.",
+      "error-generic": "No se pudo crear la cuenta. Inténtalo de nuevo.",
+      "created-title": "Cuenta creada.",
+      "created-text": "Tu cuenta para {{email}} está lista. Inicia sesión con tu contraseña."
+    },
     "sign-in": {
       "title": "Inicia sesión en el entorno {{environment}}",
       "subtitle": "Usa tu cuenta de trabajo. Después confirmarás tu identidad con un código de dos pasos.",
@@ -821,8 +837,6 @@
       "active-users": "Usuarios activos",
       "user-limit": "Límite de usuarios",
       "pending": "Invitaciones pendientes",
-      "days": "días",
-      "expiry": "Vencimiento de la invitación",
       "details": "Datos del usuario y su acceso",
       "full-name": "Nombre completo",
       "full-name-error": "Ingresa el nombre completo.",
@@ -837,7 +851,7 @@
       "states": "Estados de la invitación",
       "duplicate-email": "Correo duplicado",
       "duplicate": "El usuario ya pertenece a esta organización o ya tiene una invitación.",
-      "state-pending": "El usuario crea su cuenta con el correo invitado; el acceso empieza con el rol y el privilegio de la invitación.",
+      "state-pending": "El invitado recibe un correo con un enlace para crear su cuenta con el rol y el privilegio de la invitación.",
       "sent": "Enviada",
       "state-sent": "El invitado aparece en Usuarios y perfiles → Invitaciones."
     }

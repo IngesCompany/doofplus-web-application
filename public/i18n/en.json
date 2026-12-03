@@ -480,7 +480,7 @@
       "notifications": "Notification preferences",
       "notifications-text": "How DoofPlus notifies you about tasks, critical deviations and IoT alerts",
       "email-notifications": "Email notifications",
-      "email-notifications-text": "Saves whether you want to receive critical deviations, approval requests and release decisions by email.",
+      "email-notifications-text": "Alerts and tasks are shown inside DoofPlus.",
       "in-app": "In-app notifications",
       "in-app-text": "Tasks and alerts appear in the notification bell and in your task inbox.",
       "language": "Language",
@@ -766,6 +766,23 @@
       "accepted": "Accepted",
       "expired": "Expired"
     },
+
+    "accept-invitation": {
+      "title": "Accept invitation",
+      "subtitle": "Set a password to create your account and join your laboratory.",
+      "confirm-password": "Confirm password",
+      "confirm-password-error": "Confirm your password.",
+      "mismatch-error": "The passwords do not match.",
+      "submit": "Create my account",
+      "already-have-account": "Already have an account?",
+      "invalid-link": "This invitation link is incomplete. Ask your administrator to send it again.",
+      "error-conflict": "An account with this email already exists. Sign in with your credentials.",
+      "error-forbidden": "There is no pending invitation for this email.",
+      "error-generic": "The account could not be created. Try again.",
+      "created-title": "Account created.",
+      "created-text": "Your account for {{email}} is ready. Sign in with your password."
+    },
+
     "users": {
       "subtitle": "Assign least-privilege profiles and review access by facility.",
       "invite": "Invite user",
@@ -821,8 +838,6 @@
       "active-users": "Active users",
       "user-limit": "User limit",
       "pending": "Pending invitations",
-      "days": "days",
-      "expiry": "Invitation expiry",
       "details": "User and access details",
       "full-name": "Full name",
       "full-name-error": "Enter the full name.",
@@ -837,7 +852,7 @@
       "states": "Invitation states",
       "duplicate-email": "Duplicate email",
       "duplicate": "The user already belongs to this organization or has an invitation.",
-      "state-pending": "The user creates the account with the invited email; access starts with the role and privilege of the invitation.",
+      "state-pending": "The invited user receives an email with a link to create their account with the role and privilege of the invitation.",
       "sent": "Sent",
       "state-sent": "The invited user appears in Users & profiles → Invitations."
     }
