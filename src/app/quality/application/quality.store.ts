@@ -423,14 +423,16 @@ export class QualityStore {
   signRelease = (
     batchCode: string,
     password: string,
-    done: (result: 'released' | 'invalid-password' | 'not-ready') => void,
+    done: (result: 'released' | 'invalid-password' | 'not-ready' | 'failed') => void,
   ): void => {
     if (this.releaseChecks(batchCode).some((check) => !check.passed)) return done('not-ready');
     this.iamStore.verifyPassword(password).subscribe((valid) => {
       if (!valid) return done('invalid-password');
-      this.manufacturingStore.releaseBatch(batchCode, this.iamStore.currentUser()?.fullName);
-      this.log('Batch released (electronic signature)', batchCode, 'Released');
-      done('released');
+      this.manufacturingStore.releaseBatch(batchCode, this.iamStore.currentUser()?.fullName, released => {
+        if (!released) return done('failed');
+        this.log('Batch released (electronic signature)', batchCode, 'Released');
+        done('released');
+      });
     });
   };
 
