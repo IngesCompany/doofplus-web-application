@@ -73,10 +73,11 @@ export class IamApi extends BaseApi {
    * Creates a user account with its password in the DoofPlus Platform, which stores it hashed.
    * @param user - The user to create.
    * @param password - Initial password chosen by the user.
+   * @param twoFactorCode - Six-digit personal verification code asked at every sign-in (US06).
    * @returns Stream with the created user.
    */
-  createUser = (user: User, password: string): Observable<User> =>
-    this.http.post<UserResource>(this.signUpUrl, {...this.userAssembler.toResourceFromEntity(user), id: undefined, password}).pipe(
+  createUser = (user: User, password: string, twoFactorCode: string): Observable<User> =>
+    this.http.post<UserResource>(this.signUpUrl, {...this.userAssembler.toResourceFromEntity(user), id: undefined, password, twoFactorCode}).pipe(
       map(resource => this.userAssembler.toEntityFromResource(resource))
     );
 

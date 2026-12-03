@@ -455,7 +455,7 @@
       "accept-2": "and",
       "accept-3": "I understand that the workspace is activated only when the subscription payment is approved.",
       "create": "Create organization",
-      "create-note": "You will sign in with this email and password.",
+      "create-note": "You will sign in with this email, this password and your personal verification code.",
       "required": "Required fields. Your information is used only to set up this organization.",
       "verify-title": "Organization created",
       "verify-text": "Sign in as {{email}} and pay the subscription in Administration › Subscription to activate the workspace.",
@@ -506,7 +506,7 @@
       "plan-active": "{{plan}} plan",
       "plan-active-text": "{{count}} active users",
       "two-factor": "Personal verification code",
-      "two-factor-text": "Confirmed at sign-in by the accounts that have one",
+      "two-factor-text": "Every account defines it when it is created and confirms it at sign-in",
       "access-review": "Quarterly access review",
       "access-review-text": "{{count}} users due",
       "review-access": "Review access",
@@ -769,7 +769,7 @@
     },
     "accept-invitation": {
       "title": "Accept invitation",
-      "subtitle": "Set a password to create your account and join your laboratory.",
+      "subtitle": "Define a password and a personal verification code to create your account and join your laboratory.",
       "confirm-password": "Confirm password",
       "confirm-password-error": "Confirm your password.",
       "mismatch-error": "The passwords do not match.",
@@ -806,7 +806,7 @@
       "access-policy": "Access policy",
       "two-factor": "Personal verification code",
       "all-users": "Per account",
-      "two-factor-text": "Users with a personal verification code confirm it at every sign-in.",
+      "two-factor-text": "Every user defines a personal verification code when the account is created and confirms it at every sign-in.",
       "deactivation": "Deactivation preserves history",
       "deactivation-text": "Signed records and attributed events are never deleted.",
       "rbac": "Role-based access control",
@@ -854,6 +854,11 @@
       "state-pending": "The invited user receives an email with a link to create their account with the role and privilege of the invitation.",
       "sent": "Sent",
       "state-sent": "The invited user appears in Users & profiles → Invitations."
+    },
+    "two-factor-setup": {
+      "label": "Personal verification code",
+      "hint": "Six digits that you choose. They are asked at every sign-in after your password (two-factor authentication); keep them in a safe place.",
+      "error": "Enter exactly 6 digits."
     }
   },
   "quality": {

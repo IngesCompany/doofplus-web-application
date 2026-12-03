@@ -198,7 +198,8 @@ export class OrganizationsStore {
         this.subscriptionsStore.subscribe(organization.id, command.planKey, command.billingCycle, command.administratorEmail);
         this.iamStore.registerAdministrator({
           organizationId: organization.id, organizationName: organization.legalName, plant: command.facilityName,
-          fullName: command.administratorName, email: command.administratorEmail, password: command.password
+          fullName: command.administratorName, email: command.administratorEmail, password: command.password,
+          twoFactorCode: command.twoFactorCode
         });
         this.loadingSignal.set(false);
         this.registrationStepSignal.set('verification');

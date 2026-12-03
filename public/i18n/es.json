@@ -455,7 +455,7 @@
       "accept-2": "y la",
       "accept-3": "Entiendo que el espacio de trabajo se activa solo cuando se aprueba el pago de la suscripción.",
       "create": "Crear organización",
-      "create-note": "Iniciarás sesión con este correo y esta contraseña.",
+      "create-note": "Iniciarás sesión con este correo, esta contraseña y tu código de verificación personal.",
       "required": "Campos obligatorios. Tus datos solo se usan para configurar esta organización.",
       "verify-title": "Organización creada",
       "verify-text": "Inicia sesión como {{email}} y paga la suscripción en Administración › Suscripción para activar el espacio de trabajo.",
@@ -506,7 +506,7 @@
       "plan-active": "Plan {{plan}}",
       "plan-active-text": "{{count}} usuarios activos",
       "two-factor": "Código de verificación personal",
-      "two-factor-text": "Lo confirman al ingresar las cuentas que lo tienen",
+      "two-factor-text": "Cada cuenta lo define al crearse y lo confirma al ingresar",
       "access-review": "Revisión trimestral de accesos",
       "access-review-text": "{{count}} usuarios por revisar",
       "review-access": "Revisar accesos",
@@ -733,7 +733,7 @@
     },
     "accept-invitation": {
       "title": "Aceptar invitación",
-      "subtitle": "Define una contraseña para crear tu cuenta y unirte a tu laboratorio.",
+      "subtitle": "Define una contraseña y un código de verificación personal para crear tu cuenta y unirte a tu laboratorio.",
       "confirm-password": "Confirmar contraseña",
       "confirm-password-error": "Confirma tu contraseña.",
       "mismatch-error": "Las contraseñas no coinciden.",
@@ -806,7 +806,7 @@
       "access-policy": "Política de acceso",
       "two-factor": "Código de verificación personal",
       "all-users": "Por cuenta",
-      "two-factor-text": "Los usuarios con código de verificación personal lo confirman en cada ingreso.",
+      "two-factor-text": "Cada usuario define su código de verificación personal al crear su cuenta y lo confirma en cada ingreso.",
       "deactivation": "Desactivar conserva el historial",
       "deactivation-text": "Los registros firmados y los eventos atribuidos nunca se eliminan.",
       "rbac": "Control de acceso por rol",
@@ -854,6 +854,11 @@
       "state-pending": "El invitado recibe un correo con un enlace para crear su cuenta con el rol y el privilegio de la invitación.",
       "sent": "Enviada",
       "state-sent": "El invitado aparece en Usuarios y perfiles → Invitaciones."
+    },
+    "two-factor-setup": {
+      "label": "Código de verificación personal",
+      "hint": "Seis dígitos que tú eliges. Se piden en cada inicio de sesión después de la contraseña (autenticación de dos pasos); guárdalos en un lugar seguro.",
+      "error": "Ingresa exactamente 6 dígitos."
     }
   },
   "quality": {
