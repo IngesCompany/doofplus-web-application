@@ -83,7 +83,7 @@ export class BatchRelease {
   /**
    * Result of the last signature attempt.
    */
-  protected readonly result = signal<'released' | 'invalid-password' | 'not-ready' | null>(null);
+  protected readonly result = signal<'released' | 'invalid-password' | 'not-ready' | 'failed' | null>(null);
 
   /**
    * Password re-entered to sign.
