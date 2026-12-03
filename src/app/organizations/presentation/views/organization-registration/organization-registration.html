@@ -77,6 +77,13 @@
             </div>
             <button mat-button type="button" (click)="choosingPlan.set(!choosingPlan())">{{ 'organizations.registration.change-plan' | translate }}</button>
           </div>
+        } @else if (subscriptionsStore.plansLoading()) {
+          <p class="small muted">{{ 'organizations.registration.plans-loading' | translate }}</p>
+        } @else if (!subscriptionsStore.plans().length) {
+          <div class="plan">
+            <p class="small field-error">{{ 'organizations.registration.plans-error' | translate }}</p>
+            <button mat-button type="button" (click)="subscriptionsStore.loadPlans()">{{ 'organizations.registration.plans-retry' | translate }}</button>
+          </div>
         }
         @if (choosingPlan()) {
           <div class="plan-options">
