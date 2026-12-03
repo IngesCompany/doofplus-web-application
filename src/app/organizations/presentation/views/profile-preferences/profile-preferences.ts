@@ -1,3 +1,4 @@
+import {MatOption, MatSelect} from '@angular/material/select';
 import {Component, effect, inject, OnInit, signal} from '@angular/core';
 import {FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {TranslatePipe, TranslateService} from '@ngx-translate/core';
@@ -20,7 +21,7 @@ import {IamStore} from '../../../../iam/application/iam.store';
   selector: 'app-profile-preferences',
   imports: [
     ReactiveFormsModule, TranslatePipe,
-    MatCard, MatButton, MatIcon, MatFormField, MatError, MatInput, MatSlideToggle, MatButtonToggleGroup, MatButtonToggle,
+    MatSelect, MatOption, MatCard, MatButton, MatIcon, MatFormField, MatError, MatInput, MatSlideToggle, MatButtonToggleGroup, MatButtonToggle,
     PageHeader
   ],
   templateUrl: './profile-preferences.html',
@@ -30,6 +31,11 @@ export class ProfilePreferences implements OnInit {
   protected readonly store = inject(OrganizationsStore);
   protected readonly iamStore = inject(IamStore);
   private readonly translate = inject(TranslateService);
+  protected readonly areas = [
+    {value: 'quality', label: 'environments.qa.short'},
+    {value: 'production', label: 'environments.production.short'},
+    {value: 'administration', label: 'environments.administration.short'}
+  ];
 
   /**
    * Whether the changes were saved.

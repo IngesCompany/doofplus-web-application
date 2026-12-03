@@ -115,10 +115,10 @@
           <strong>{{ 'organizations.overview.two-factor' | translate }}</strong>
           <span>{{ 'organizations.overview.two-factor-text' | translate }}</span>
         </div>
-        <div class="health warning">
-          <strong>{{ 'organizations.overview.access-review' | translate }}</strong>
-          <span>{{ 'organizations.overview.access-review-text' | translate: {count: iamStore.pendingInvitations().length + 1} }}</span>
-        </div>
+          <div class="health warning">
+              <strong>{{ 'organizations.overview.access-review' | translate }}</strong>
+              <span>{{ 'organizations.overview.access-review-text' | translate: {count: iamStore.pendingInvitations().length} }}</span>
+          </div>
         <a routerLink="/administration/users">{{ 'organizations.overview.review-access' | translate }} →</a>
       </mat-card>
 

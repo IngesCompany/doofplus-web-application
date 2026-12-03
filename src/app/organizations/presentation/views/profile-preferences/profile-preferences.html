@@ -45,13 +45,17 @@
               <input matInput id="email" type="email" [value]="profile.email" disabled>
             </mat-form-field>
           </div>
-          <div class="full">
-            <label class="label" for="area">{{ 'organizations.profile.area' | translate }} *</label>
-            <mat-form-field appearance="outline">
-              <input matInput id="area" formControlName="area">
-              <mat-error>{{ 'organizations.profile.area' | translate }}</mat-error>
-            </mat-form-field>
-          </div>
+            <div class="full">
+                <label class="label" for="area">{{ 'organizations.profile.area' | translate }} *</label>
+                <mat-form-field appearance="outline">
+                    <mat-select id="area" formControlName="area">
+                        @for (item of areas; track item.value) {
+                            <mat-option [value]="item.value">{{ item.label | translate }}</mat-option>
+                        }
+                    </mat-select>
+                    <mat-error>{{ 'organizations.profile.area' | translate }}</mat-error>
+                </mat-form-field>
+            </div>
         </div>
         <p class="sub">{{ 'organizations.profile.email-note' | translate }}</p>
       </mat-card>
