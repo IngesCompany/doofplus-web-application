@@ -750,14 +750,15 @@
       "two-factor-text": "Enter your 6-digit personal verification code to confirm that you are {{name}} ({{email}}).",
       "code": "Authentication code",
       "digit": "Digit",
-      "code-hint": "Use the personal verification code of your account.",
+      "code-hint": "Use the personal verification code of your account. After 5 failed attempts the account is locked for 15 minutes.",
       "invalid-code": "The code is not valid. Enter the personal verification code of your account.",
       "verify": "Verify and continue",
       "back-to-sign-in": "Back to sign in",
       "denied-title": "Access not authorized for this environment",
       "denied-text": "Your identity was verified, but your role ({{role}}) does not grant access to the {{environment}} environment. Ask your laboratory administrator to review your role, or continue in your own environment.",
       "choose-another-environment": "Choose another environment",
-      "other-account": "Sign in with another account"
+      "other-account": "Sign in with another account",
+      "account-locked": "The account is locked for 15 minutes after 5 failed attempts."
     },
     "status": {
       "active": "Active",
@@ -766,7 +767,6 @@
       "accepted": "Accepted",
       "expired": "Expired"
     },
-
     "accept-invitation": {
       "title": "Accept invitation",
       "subtitle": "Set a password to create your account and join your laboratory.",
@@ -782,7 +782,6 @@
       "created-title": "Account created.",
       "created-text": "Your account for {{email}} is ready. Sign in with your password."
     },
-
     "users": {
       "subtitle": "Assign least-privilege profiles and review access by facility.",
       "invite": "Invite user",

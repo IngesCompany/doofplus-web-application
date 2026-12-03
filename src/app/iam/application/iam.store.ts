@@ -14,7 +14,7 @@ import {WorkspaceEnvironment, workspaceEnvironments} from '../../shared/presenta
 /**
  * Step of the sign-in flow shown by the sign-in form.
  */
-export type SignInStep = 'credentials' | 'invalid-credentials' | 'two-factor' | 'invalid-code' | 'not-authorized';
+export type SignInStep = 'credentials' | 'invalid-credentials' | 'account-locked' | 'two-factor' | 'invalid-code' | 'not-authorized';
 
 const SESSION_KEY = 'doofplus-session';
 
@@ -138,7 +138,7 @@ export class IamStore {
     if (result.status === 'invalid-two-factor-code') return this.signInStepSignal.set('invalid-code');
     if (result.status !== 'signed-in') {
       this.pendingCredentials = null;
-      return this.signInStepSignal.set('invalid-credentials');
+      return this.signInStepSignal.set(result.status === 'account-locked' ? 'account-locked' : 'invalid-credentials');
     }
     const user = result.user;
     if (user.environment !== this.requestedEnvironmentSignal()) {

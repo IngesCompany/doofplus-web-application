@@ -6,16 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- IAM: accept-invitation screen (`/sign-in/accept-invitation`) for invited members to set a password and create their account, and display of API 422 plan user-limit errors on the invitation form.
+- IAM: the sign-in shows that the account is locked for 15 minutes after five wrong passwords or codes in a row (`account-locked` from the platform), and the hint of the code says so again.
+- Administration: the profile panel of the selected user, and the users and invitations of the organization of the administrator only.
+
+### Changed
+- Removed invitation expiry from the invitation form and aligned remaining notification/invitation texts with the emails the platform sends.
+- The invitation form shows the user limit of the plan of the subscription instead of a fixed unlimited value.
 
 ## [3.1.0] - 2026-12-02
 ### Added
-
-- IAM: accept-invitation screen (`/sign-in/accept-invitation`) for invited members to set a password and create their account, and display of API 422 plan user-limit errors on the invitation form.
 - The registration shows that the plans are loading while the DoofPlus Platform starts, requests them again every 10 seconds for up to 3 minutes and offers to try again if they still cannot be loaded.
 - The batch release shows why the platform refused it (for example, a batch with deviations that Quality has not dispositioned).
 
 ### Changed
-- Removed invitation expiry from the invitation form and aligned remaining notification/invitation texts with the emails the platform sends.
 - Subscriptions no longer show «Auto-renew enabled»: the subscription renews with the payment of the next period, and a cancelled one keeps access until the end of the paid period.
 - The sign-in describes the personal verification code of the account instead of an authenticator app.
 - The registration says that the workspace is activated when the administrator pays the subscription with Niubiz, instead of promising an email verification link; invitations say that the user creates the account with the invited email.

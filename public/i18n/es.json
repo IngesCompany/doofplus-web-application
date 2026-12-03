@@ -731,7 +731,6 @@
       "register": "Registra tu organización",
       "questions": "¿Dudas sobre DoofPlus?"
     },
-
     "accept-invitation": {
       "title": "Aceptar invitación",
       "subtitle": "Define una contraseña para crear tu cuenta y unirte a tu laboratorio.",
@@ -766,14 +765,15 @@
       "two-factor-text": "Ingresa tu código de verificación personal de 6 dígitos para confirmar que eres {{name}} ({{email}}).",
       "code": "Código de autenticación",
       "digit": "Dígito",
-      "code-hint": "Usa el código de verificación personal de tu cuenta.",
+      "code-hint": "Usa el código de verificación personal de tu cuenta. Tras 5 intentos fallidos la cuenta se bloquea por 15 minutos.",
       "invalid-code": "El código no es válido. Ingresa el código de verificación personal de tu cuenta.",
       "verify": "Verificar y continuar",
       "back-to-sign-in": "Volver a iniciar sesión",
       "denied-title": "Acceso no autorizado para este entorno",
       "denied-text": "Tu identidad fue verificada, pero tu rol ({{role}}) no da acceso al entorno {{environment}}. Pide al administrador del laboratorio que revise tu rol, o continúa en tu propio entorno.",
       "choose-another-environment": "Elegir otro entorno",
-      "other-account": "Iniciar sesión con otra cuenta"
+      "other-account": "Iniciar sesión con otra cuenta",
+      "account-locked": "La cuenta está bloqueada por 15 minutos tras 5 intentos fallidos."
     },
     "status": {
       "active": "Activo",

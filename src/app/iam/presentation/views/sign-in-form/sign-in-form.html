@@ -83,6 +83,12 @@
             </div>
           </div>
         }
+        @if (store.signInStep() === 'account-locked') {
+          <div class="alert alert-danger" role="alert">
+            <mat-icon>lock_clock</mat-icon>
+            <div><strong>{{ 'iam.sign-in.account-locked' | translate }}</strong></div>
+          </div>
+        }
 
         <form [formGroup]="form" (ngSubmit)="performSignIn()" novalidate>
           <label class="field-label" for="email">{{ 'iam.sign-in.email' | translate }} *</label>
