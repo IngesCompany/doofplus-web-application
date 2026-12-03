@@ -1,4 +1,4 @@
-﻿# Changelog
+# Changelog
 
 All notable changes to this project will be documented in this file.
 
@@ -7,8 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-02
+### Added
+- The registration shows that the plans are loading while the DoofPlus Platform starts, requests them again every 10 seconds for up to 3 minutes and offers to try again if they still cannot be loaded.
+- The batch release shows why the platform refused it (for example, a batch with deviations that Quality has not dispositioned).
+
 ### Changed
 - Subscriptions no longer show «Auto-renew enabled»: the subscription renews with the payment of the next period, and a cancelled one keeps access until the end of the paid period.
+- The sign-in describes the personal verification code of the account instead of an authenticator app.
+- The registration says that the workspace is activated when the administrator pays the subscription with Niubiz, instead of promising an email verification link; invitations say that the user creates the account with the invited email.
+
+### Fixed
+- The audit trail records «Batch released (electronic signature)» only after the platform released the batch.
+- The production overview no longer shows a fixed shift handover, and the administration overview counts only the pending invitations.
 
 ## [3.0.0] - 2026-12-01
 ### Changed
