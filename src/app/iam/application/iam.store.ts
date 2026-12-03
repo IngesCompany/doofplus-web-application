@@ -193,16 +193,20 @@ export class IamStore {
    * Loads users, profiles and invitations for the administration pages.
    */
   loadDirectory = (): void => {
+    const organizationId = this.currentUser()?.organizationId ?? 0;
     this.loadingSignal.set(true);
     this.iamApi.getUsers().subscribe({
-      next: users => { this.usersSignal.set(users); this.loadingSignal.set(false); },
+      next: users => {
+        this.usersSignal.set(organizationId ? users.filter(user => user.organizationId === organizationId) : users);
+        this.loadingSignal.set(false);
+      },
       error: err => { this.errorSignal.set(this.formatError(err, 'Failed to load users')); this.loadingSignal.set(false); }
     });
     this.iamApi.getRoleProfiles().subscribe({
       next: profiles => this.roleProfilesSignal.set(profiles),
       error: err => this.errorSignal.set(this.formatError(err, 'Failed to load profiles'))
     });
-    this.iamApi.getInvitations(this.currentUser()?.organizationId ?? 0).subscribe({
+    this.iamApi.getInvitations(organizationId).subscribe({
       next: invitations => this.invitationsSignal.set(invitations),
       error: err => this.errorSignal.set(this.formatError(err, 'Failed to load invitations'))
     });

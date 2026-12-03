@@ -141,33 +141,37 @@
               <p>{{ 'iam.users.selected-profile' | translate }}</p>
               <h2>{{ 'roles.' + profile.key | translate }}</h2>
             </header>
-            <ul>
-              <li>
-                <span class="item-icon allowed"><mat-icon>edit_note</mat-icon></span>
-                <div>
-                  <strong>{{ 'iam.users.can-create' | translate }}</strong>
-                  <span class="sub">
-    @if (profile.createEdit.length) {
-      @for (item of profile.createEdit; track item; let last = $last) {
-        {{ ('iam.users.permissions.' + item.toLowerCase()) | translate }}{{ last ? '' : ', ' }}
-      }
-    } @else {
-      {{ 'iam.users.none' | translate }}
-    }
-  </span>
-                </div>
-                ...
-                <div>
-                  <strong>{{ 'iam.users.can-approve' | translate }}</strong>
-                  <span class="sub">{{ ('iam.users.permissions.' + normalizeKey(profile.approveSign)) | translate }}</span>
-                </div>
-                ...
-                <div>
-                  <strong>{{ 'iam.users.restriction' | translate }}</strong>
-                  <span class="sub">{{ ('iam.users.permissions.' + normalizeKey(profile.restriction)) | translate }}</span>
-                </div>
-              </li>
-            </ul>
+              <ul>
+                  <li>
+                      <span class="item-icon allowed"><mat-icon>edit_note</mat-icon></span>
+                      <div>
+                          <strong>{{ 'iam.users.can-create' | translate }}</strong>
+                          <span class="sub">
+                    @if (profile.createEdit.length) {
+                        @for (item of profile.createEdit; track item; let last = $last) {
+                            {{ ('iam.users.permissions.' + item.toLowerCase()) | translate }}{{ last ? '' : ', ' }}
+                        }
+                    } @else {
+                        {{ 'iam.users.none' | translate }}
+                    }
+                  </span>
+                      </div>
+                  </li>
+                  <li>
+                      <span class="item-icon approve"><mat-icon>verified</mat-icon></span>
+                      <div>
+                          <strong>{{ 'iam.users.can-approve' | translate }}</strong>
+                          <span class="sub">{{ ('iam.users.permissions.' + normalizeKey(profile.approveSign)) | translate }}</span>
+                      </div>
+                  </li>
+                  <li>
+                      <span class="item-icon denied"><mat-icon>block</mat-icon></span>
+                      <div>
+                          <strong>{{ 'iam.users.restriction' | translate }}</strong>
+                          <span class="sub">{{ ('iam.users.permissions.' + normalizeKey(profile.restriction)) | translate }}</span>
+                      </div>
+                  </li>
+              </ul>
           </mat-card>
         }
         <mat-card appearance="outlined" class="policy">
