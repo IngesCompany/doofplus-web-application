@@ -10,6 +10,7 @@ export class RegisterOrganizationCommand {
   #administratorName: string;
   #administratorEmail: string;
   #password: string;
+  #twoFactorCode: string;
 
   /**
    * Creates a new registration command.
@@ -17,7 +18,7 @@ export class RegisterOrganizationCommand {
    */
   constructor(command: {
     legalName: string; ruc: string; facilityName: string; planKey: string; billingCycle: string;
-    administratorName: string; administratorEmail: string; password: string;
+    administratorName: string; administratorEmail: string; password: string; twoFactorCode: string;
   }) {
     this.#legalName = command.legalName;
     this.#ruc = command.ruc;
@@ -27,6 +28,7 @@ export class RegisterOrganizationCommand {
     this.#administratorName = command.administratorName;
     this.#administratorEmail = command.administratorEmail;
     this.#password = command.password;
+    this.#twoFactorCode = command.twoFactorCode;
   }
 
   get legalName(): string { return this.#legalName; }
@@ -44,4 +46,6 @@ export class RegisterOrganizationCommand {
   get administratorEmail(): string { return this.#administratorEmail; }
 
   get password(): string { return this.#password; }
+
+  get twoFactorCode(): string { return this.#twoFactorCode; }
 }

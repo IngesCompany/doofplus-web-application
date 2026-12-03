@@ -123,6 +123,12 @@
           <em>{{ 'organizations.registration.strength.' + passwordStrength() | translate }}</em>
         </span>
 
+        <label class="label" for="twoFactorCode">{{ 'iam.two-factor-setup.label' | translate }} *</label>
+        <mat-form-field appearance="fill" subscriptSizing="dynamic">
+          <input matInput id="twoFactorCode" formControlName="twoFactorCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+        </mat-form-field>
+        <p class="hint" [class.field-error]="isInvalid('twoFactorCode')"><mat-icon>info</mat-icon>{{ 'iam.two-factor-setup.hint' | translate }}</p>
+
         <p class="notice"><mat-icon>mail</mat-icon>{{ 'organizations.registration.notice' | translate: {email: administratorEmail()} }}</p>
 
         <mat-checkbox formControlName="accepted" [class.invalid]="isInvalid('accepted')">

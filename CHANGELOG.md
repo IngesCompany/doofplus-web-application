@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- IAM: the organization registration and the accept-invitation screen ask for the six-digit personal verification code of the new account, which the platform asks at every sign-in after the password (two-factor authentication, US06).
+
 ## [3.2.0] - 2026-12-03
 ### Added
 - IAM: accept-invitation screen (`/sign-in/accept-invitation`) for invited members to set a password and create their account, and display of API 422 plan user-limit errors on the invitation form.

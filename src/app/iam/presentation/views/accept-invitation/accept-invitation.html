@@ -75,6 +75,13 @@
                 <p class="code-error" role="alert">{{ 'iam.accept-invitation.mismatch-error' | translate }}</p>
             }
 
+            <label class="field-label" for="twoFactorCode">{{ 'iam.two-factor-setup.label' | translate }} *</label>
+            <mat-form-field appearance="outline" [class.invalid]="isInvalid('twoFactorCode')">
+                <input matInput id="twoFactorCode" formControlName="twoFactorCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+                <mat-error>{{ 'iam.two-factor-setup.error' | translate }}</mat-error>
+            </mat-form-field>
+            <p class="small muted">{{ 'iam.two-factor-setup.hint' | translate }}</p>
+
             <button mat-flat-button type="submit" class="submit" [disabled]="submitting() || !hasValidParams()">
                 {{ 'iam.accept-invitation.submit' | translate }}
             </button>

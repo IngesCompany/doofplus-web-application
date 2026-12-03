@@ -18,6 +18,7 @@ import {SubscriptionsStore} from '../../../../subscriptions/application/subscrip
 import {environment} from '../../../../../environments/environment';
 import {LeaveConfirmation} from '../../../../shared/presentation/guards/unsaved-changes.guard';
 import {strongPassword} from '../../../../shared/presentation/validators/strong-password';
+import {verificationCode} from '../../../../shared/presentation/validators/verification-code';
 /**
  * Password rule of the mock-up: at least 12 characters, with a number and a symbol.
  * @param control - Password control.
@@ -84,6 +85,7 @@ export class OrganizationRegistration extends BaseForm implements OnInit, LeaveC
     administratorName: new FormControl('', {nonNullable: true, validators: [Validators.required]}),
     administratorEmail: new FormControl('', {nonNullable: true, validators: [Validators.required, Validators.email]}),
     password: new FormControl('', {nonNullable: true, validators: [Validators.required, strongPassword]}),
+    twoFactorCode: new FormControl('', {nonNullable: true, validators: [Validators.required, verificationCode]}),
     accepted: new FormControl(false, {nonNullable: true, validators: [Validators.requiredTrue]})
   });
 
@@ -161,7 +163,8 @@ export class OrganizationRegistration extends BaseForm implements OnInit, LeaveC
     this.store.register(new RegisterOrganizationCommand({
       legalName: value.legalName.trim(), ruc: value.ruc, facilityName: value.facilityName.split(' · ')[0],
       planKey: value.planKey, billingCycle: value.billingCycle, administratorName: value.administratorName.trim(),
-      administratorEmail: value.administratorEmail.trim().toLowerCase(), password: value.password
+      administratorEmail: value.administratorEmail.trim().toLowerCase(), password: value.password,
+      twoFactorCode: value.twoFactorCode
     }));
   }
 
