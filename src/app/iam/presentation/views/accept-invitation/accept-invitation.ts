@@ -11,6 +11,7 @@ import {MatIcon} from '@angular/material/icon';
 import {BaseForm} from '../../../../shared/presentation/components/base-form/base-form';
 import {WorkspaceEnvironment, workspaceEnvironments} from '../../../../shared/presentation/workspace-environments';
 import {strongPassword} from '../../../../shared/presentation/validators/strong-password';
+import {verificationCode} from '../../../../shared/presentation/validators/verification-code';
 import {IamApi} from '../../../infrastructure/iam.api';
 import {User} from '../../../domain/model/user.entity';
 import {EnvironmentIcon} from '../../components/environment-icon/environment-icon';
@@ -84,7 +85,8 @@ export class AcceptInvitation extends BaseForm {
 
     protected readonly form = new FormGroup({
         password: new FormControl('', {nonNullable: true, validators: [Validators.required, strongPassword]}),
-        confirmPassword: new FormControl('', {nonNullable: true, validators: [Validators.required]})
+        confirmPassword: new FormControl('', {nonNullable: true, validators: [Validators.required]}),
+        twoFactorCode: new FormControl('', {nonNullable: true, validators: [Validators.required, verificationCode]})
     }, {validators: passwordsMatch});
 
     protected submit(): void {
@@ -100,7 +102,7 @@ export class AcceptInvitation extends BaseForm {
         const fullName = this.displayName() || this.normalizedEmail().split('@')[0];
         const initials = fullName.split(/\s+/).filter(Boolean).slice(0, 2)
             .map(part => part[0].toUpperCase()).join('') || 'U';
-        const {password} = this.form.getRawValue();
+        const {password, twoFactorCode} = this.form.getRawValue();
 
         const user = new User({
             id: 0,
@@ -117,7 +119,7 @@ export class AcceptInvitation extends BaseForm {
             privilege: 'none'
         });
 
-        this.iamApi.createUser(user, password).subscribe({
+        this.iamApi.createUser(user, password, twoFactorCode).subscribe({
             next: () => {
                 this.submitting.set(false);
                 this.router.navigate(['/sign-in', this.targetEnvironment()], {
@@ -131,7 +133,7 @@ export class AcceptInvitation extends BaseForm {
         });
     }
 
-    protected isInvalid(controlName: 'password' | 'confirmPassword'): boolean {
+    protected isInvalid(controlName: 'password' | 'confirmPassword' | 'twoFactorCode'): boolean {
         return this.isInvalidControl(this.form, controlName);
     }
 
