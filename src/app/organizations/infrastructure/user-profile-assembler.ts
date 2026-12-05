@@ -15,7 +15,8 @@ export class UserProfileAssembler implements BaseAssembler<UserProfile, UserProf
     response.userProfiles.map(resource => this.toEntityFromResource(resource));
 
   /**
-   * Converts a UserProfileResource to a UserProfile entity.
+   * Converts a UserProfileResource to a UserProfile entity. The platform answers the area capitalized
+   * (Quality, Production or Administration), so it is kept in lowercase, like the areas of the profile form.
    * @param resource - The resource to convert.
    * @returns The converted UserProfile entity.
    */
@@ -26,7 +27,7 @@ export class UserProfileAssembler implements BaseAssembler<UserProfile, UserProf
       firstName: resource.firstName,
       lastName: resource.lastName,
       email: resource.email,
-      area: resource.area,
+      area: resource.area?.toLowerCase() ?? '',
       site: resource.site,
       emailNotifications: resource.emailNotifications,
       inAppNotifications: resource.inAppNotifications,
