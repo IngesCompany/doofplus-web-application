@@ -390,19 +390,43 @@
     "billing-contact": "Contacto de facturación",
     "states": "Estados del pago",
     "state-declined": "Pago rechazado",
-    "state-declined-text": "Niubiz rechazó el cobro. La suscripción queda Pendiente y se muestra el motivo.",
+    "state-declined-text": "Niubiz rechazó el cobro y se muestra el motivo; la suscripción no cambia de estado.",
     "state-upgrades": "Sin cambios silenciosos",
     "state-upgrades-text": "Solo los administradores de la organización pueden confirmar cambios de plan.",
     "state-reminder": "Contacto de facturación",
     "state-reminder-text": "Correo de facturación del laboratorio: {{email}}.",
-    "none": "La organización no tiene suscripción."
+    "none": "La organización no tiene suscripción.",
+    "status-value": {
+      "pending": "Pendiente de pago",
+      "active": "Activa",
+      "cancelled": "Cancelada",
+      "expired": "Vencida"
+    },
+    "pending-title": "Suscripción pendiente de pago",
+    "pending-text": "Paga el primer periodo con Niubiz para activar el espacio de trabajo.",
+    "pay": "Pagar con Niubiz",
+    "declined-text-active": "La tarjeta fue rechazada. La suscripción sigue Activa hasta el fin del periodo pagado.",
+    "cancelled-title": "Suscripción cancelada",
+    "cancelled-text": "El acceso sigue hasta el {{date}}; la suscripción no se renovará.",
+    "expired-title": "Suscripción vencida",
+    "expired-text": "El periodo pagado terminó el {{date}} sin un pago de renovación.",
+    "renewal": "Renovación y cancelación",
+    "renewal-text": "El periodo pagado termina el {{date}}. Paga el siguiente periodo para renovarlo.",
+    "pay-next": "Pagar siguiente periodo",
+    "cancel-subscription": "Cancelar suscripción",
+    "cancel-confirm-text": "¿Cancelar la suscripción? El acceso sigue hasta el {{date}} y no se renovará.",
+    "cancel-confirm": "Confirmar cancelación",
+    "back": "Volver",
+    "change-unavailable": "Solo una suscripción pendiente o activa puede cambiar de plan."
   },
   "organizations": {
     "status": {
       "active": "Activo",
       "pending": "Pendiente",
       "pending-verification": "Verificación pendiente",
-      "inactive": "Inactivo"
+      "inactive": "Inactivo",
+      "cancelled": "Cancelada",
+      "expired": "Vencida"
     },
     "facility-type": {
       "manufacturing": "Manufactura",

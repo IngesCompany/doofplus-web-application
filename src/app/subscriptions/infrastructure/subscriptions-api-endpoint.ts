@@ -70,6 +70,18 @@ export class SubscriptionsApiEndpoint extends BaseApiEndpoint<Subscription, Subs
   }
 
   /**
+   * Cancels an active subscription; the access stays until the end of the paid period.
+   * @param id - Identifier of the subscription.
+   * @returns The cancelled subscription.
+   */
+  cancel(id: number): Observable<Subscription> {
+    return this.http.post<SubscriptionResource>(`${this.endpointUrl}/${id}/cancellations`, {}).pipe(
+      map(resource => this.assembler.toEntityFromResource(resource)),
+      catchError(this.problemDetail('Failed to cancel the subscription'))
+    );
+  }
+
+  /**
    * Uses the detail of the ProblemDetail sent by the platform (400, 404, 409, 422, 503).
    * @param fallback - Message used when the platform sends no detail.
    * @returns The error handler.

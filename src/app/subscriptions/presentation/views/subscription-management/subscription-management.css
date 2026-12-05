@@ -12,6 +12,12 @@
   align-self: flex-start;
 }
 
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 .stat mat-progress-bar {
   --mat-progress-bar-active-indicator-color: var(--teal);
   --mat-progress-bar-track-color: #e2e8f0;

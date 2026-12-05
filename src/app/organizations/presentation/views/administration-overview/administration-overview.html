@@ -22,7 +22,9 @@
       @if (subscriptionsStore.subscription(); as subscription) {
         <p class="row">
           <span class="chip" [class]="subscription.status === 'active' ? 'chip-success' : 'chip-warning'">{{ 'organizations.status.' + subscription.status | translate }}</span>
-          <span class="stat-note">{{ 'organizations.overview.renews' | translate }} {{ subscription.nextInvoiceDate | date: 'MMM dd' }}</span>
+          @if (subscription.status === 'active') {
+            <span class="stat-note">{{ 'organizations.overview.renews' | translate }} {{ subscription.nextInvoiceDate | date: 'MMM dd' }}</span>
+          }
         </p>
       }
     </div>

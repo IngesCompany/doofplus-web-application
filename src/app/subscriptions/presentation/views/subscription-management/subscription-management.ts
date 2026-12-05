@@ -35,6 +35,29 @@ export class SubscriptionManagement implements OnInit {
   protected readonly invoiceColumns = ['number', 'issuedAt', 'amount', 'status'];
 
   /**
+   * Whether the administrator is confirming the cancellation.
+   */
+  protected readonly confirmingCancel = signal(false);
+
+  /**
+   * Whether the subscription is pending or active, the only statuses that can pay or change their plan.
+   */
+  protected readonly isCurrent = computed(() => {
+    const status = this.store.subscription()?.status;
+    return status === 'pending' || status === 'active';
+  });
+
+  /**
+   * Chip color of each subscription status.
+   */
+  protected readonly statusChips: Record<string, string> = {
+    pending: 'chip-warning',
+    active: 'chip-success',
+    cancelled: 'chip-neutral',
+    expired: 'chip-danger'
+  };
+
+  /**
    * Plan proposed in the plan change review.
    */
   protected readonly proposedPlanKey = signal<string | null>(null);
@@ -100,6 +123,14 @@ export class SubscriptionManagement implements OnInit {
     if (!plan || !this.hasChange()) return;
     this.store.changePlan(plan.key, this.cycle());
     this.cancelChange();
+  }
+
+  /**
+   * Cancels the subscription after the administrator confirms it.
+   */
+  protected confirmCancel(): void {
+    this.store.cancel();
+    this.confirmingCancel.set(false);
   }
 
   /**

@@ -35,4 +35,8 @@ export class SubscriptionsApi extends BaseApi {
   /** Pays the next billing period with Niubiz. */
   paySubscription = (id: number, cardToken: string): Observable<Subscription> =>
     this.subscriptionsEndpoint.pay(id, cardToken);
+
+  /** Cancels an active subscription. */
+  cancelSubscription = (id: number): Observable<Subscription> =>
+    this.subscriptionsEndpoint.cancel(id);
 }
