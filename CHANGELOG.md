@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.4.0] - 2026-12-04
+### Added
+- Subscriptions: the subscription page shows the status of the subscription, pays a pending one with Niubiz, pays the next period or cancels an active one after a confirmation, and explains a cancelled or expired one (US52, US53).
+
+### Fixed
+- Administration overview: the cancelled and expired subscription statuses are translated, and the renewal date is shown only while the subscription is active.
+- Subscriptions: a declined renewal of an active subscription no longer says that the subscription stays Pending.
+
 ## [3.3.1] - 2026-12-03
 ### Fixed
 - Firebase Hosting: the browser revalidates every file on each visit (`no-cache` with its ETag), so a new release never shows untranslated keys with the translations of the previous one kept in the cache for an hour.
