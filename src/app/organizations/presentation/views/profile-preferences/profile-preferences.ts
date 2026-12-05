@@ -1,5 +1,6 @@
 import {MatOption, MatSelect} from '@angular/material/select';
-import {Component, effect, inject, OnInit, signal} from '@angular/core';
+import {Component, DestroyRef, effect, inject, OnInit, signal} from '@angular/core';
+import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
 import {FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 import {MatCard} from '@angular/material/card';
@@ -51,20 +52,24 @@ export class ProfilePreferences implements OnInit {
     area: new FormControl('', {nonNullable: true, validators: [Validators.required]}),
     emailNotifications: new FormControl(true, {nonNullable: true}),
     inAppNotifications: new FormControl(true, {nonNullable: true}),
-    language: new FormControl('en', {nonNullable: true})
+    language: new FormControl(this.translate.getCurrentLang() ?? 'en', {nonNullable: true})
   });
 
   /**
-   * Fills the form when the profile is loaded.
+   * Fills the form when the profile is loaded. The language always shows the language in use, also when the
+   * EN / ES switch of the top bar changes it.
    */
   constructor() {
     effect(() => {
       const profile = this.store.currentProfile();
       if (profile) this.form.reset({
         firstName: profile.firstName, lastName: profile.lastName, area: profile.area,
-        emailNotifications: profile.emailNotifications, inAppNotifications: profile.inAppNotifications, language: profile.language
+        emailNotifications: profile.emailNotifications, inAppNotifications: profile.inAppNotifications,
+        language: this.translate.getCurrentLang() ?? profile.language
       });
     });
+    this.translate.onLangChange.pipe(takeUntilDestroyed(inject(DestroyRef)))
+      .subscribe(event => this.form.controls.language.setValue(event.lang, {emitEvent: false}));
   }
 
   /**

@@ -64,6 +64,11 @@ export class IamStore {
   readonly users = this.usersSignal.asReadonly();
 
   /**
+   * Users whose account is active; invited users that have not created their account yet are left out.
+   */
+  readonly activeUsers = computed(() => this.users().filter(user => user.status === 'active'));
+
+  /**
    * Least-privilege profiles of the organization.
    */
   readonly roleProfiles = this.roleProfilesSignal.asReadonly();
