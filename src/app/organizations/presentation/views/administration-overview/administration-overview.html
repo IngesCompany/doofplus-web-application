@@ -35,10 +35,14 @@
     </div>
   </mat-card>
 
-  @if (subscriptionsStore.subscription()?.paymentState === 'declined') {
+  @let latestSubscription = subscriptionsStore.subscription();
+  @if (latestSubscription?.paymentState === 'declined' && (latestSubscription?.status === 'pending' || latestSubscription?.status === 'active')) {
     <div class="alert alert-danger" role="alert">
       <mat-icon>warning</mat-icon>
-      <div><strong>{{ 'subscriptions.declined-title' | translate }}</strong><p>{{ 'subscriptions.declined-text' | translate }}</p></div>
+      <div>
+        <strong>{{ 'subscriptions.declined-title' | translate }}</strong>
+        <p>{{ (latestSubscription?.status === 'active' ? 'subscriptions.declined-text-active' : 'subscriptions.declined-text') | translate }}</p>
+      </div>
       <a mat-flat-button class="danger" routerLink="/administration/subscription">{{ 'subscriptions.retry' | translate }} →</a>
     </div>
   }
