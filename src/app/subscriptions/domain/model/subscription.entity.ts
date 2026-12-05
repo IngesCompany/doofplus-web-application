@@ -36,7 +36,7 @@ export class Subscription implements BaseEntity {
   #billingCycle: string;
 
   /**
-   * Status of the subscription (active or pending).
+   * Status of the subscription (pending, active, cancelled or expired).
    */
   #status: string;
 
