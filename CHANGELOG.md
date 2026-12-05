@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.4.2] - 2026-12-05
+### Fixed
+- Administration overview: the declined payment alert is shown only for a pending or active subscription, with the text of its status («stays Active until the end of the paid period» for an active one), instead of saying that a cancelled or expired subscription stays Pending.
+
 ## [3.4.1] - 2026-12-05
 ### Fixed
 - Every date of the Web Application follows the language chosen by the user: in Spanish it shows the Spanish month with the day first (04 ene 2028) instead of «Jan 04, 2028», and it changes as soon as the user switches EN / ES.
