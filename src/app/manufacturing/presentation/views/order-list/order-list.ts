@@ -1,5 +1,5 @@
 import {Component, inject} from '@angular/core';
-import {DatePipe, DecimalPipe} from '@angular/common';
+import {DecimalPipe} from '@angular/common';
 import {RouterLink} from '@angular/router';
 import {TranslatePipe} from '@ngx-translate/core';
 import {MatCard} from '@angular/material/card';
@@ -11,13 +11,14 @@ import {ManufacturingStore} from '../../../application/manufacturing.store';
 import {ProductionOrder} from '../../../domain/model/production-order.entity';
 import {MatDialog} from '@angular/material/dialog';
 import {RejectOrderDialog, RejectOrderDialogData} from '../../components/reject-order-dialog/reject-order-dialog';
+import {LocalizedDatePipe} from '../../../../shared/presentation/pipes/localized-date-pipe';
 
 /**
  * List of production orders with their product, batch, line and status.
  */
 @Component({
   selector: 'app-order-list',
-  imports: [DatePipe, DecimalPipe, RouterLink, TranslatePipe, MatCard, MatButton, MatIcon, MatTableModule, PageHeader],
+  imports: [LocalizedDatePipe, DecimalPipe, RouterLink, TranslatePipe, MatCard, MatButton, MatIcon, MatTableModule, PageHeader],
   templateUrl: './order-list.html'
 })
 export class OrderList {

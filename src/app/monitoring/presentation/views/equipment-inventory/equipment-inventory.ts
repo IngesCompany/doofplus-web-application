@@ -1,5 +1,4 @@
 import { Component, computed, effect, inject, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -12,6 +11,7 @@ import { MatTableModule } from '@angular/material/table';
 import { MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { MatOption, MatSelect } from '@angular/material/select';
+import {LocalizedDatePipe} from '../../../../shared/presentation/pipes/localized-date-pipe';
 
 /**
  * Units and default limits of each sensor type.
@@ -38,7 +38,7 @@ const SENSOR_TYPES: Record<string, { unit: string; lower: number; upper: number;
     MatInput,
     MatSelect,
     MatOption,
-    DatePipe,
+    LocalizedDatePipe,
     ReactiveFormsModule,
     RouterLink,
     TranslatePipe,

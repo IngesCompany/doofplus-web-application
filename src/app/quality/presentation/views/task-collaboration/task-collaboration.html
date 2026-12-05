@@ -25,7 +25,7 @@
   </ng-container>
   <ng-container matColumnDef="c2">
     <th mat-header-cell *matHeaderCellDef>{{ 'quality.capa.due' | translate }}</th>
-    <td mat-cell *matCellDef="let task">{{ task.dueAt | date: 'MMM dd' }}</td>
+    <td mat-cell *matCellDef="let task">{{ task.dueAt | localizedDate: 'MMM dd' }}</td>
   </ng-container>
   <ng-container matColumnDef="c3">
     <th mat-header-cell *matHeaderCellDef>{{ 'shell.status' | translate }}</th>
@@ -59,7 +59,7 @@
       <p class="small muted">{{ 'quality.tasks.discussion-text' | translate }}</p>
       @for (item of comments(); track item.id) {
         <div class="comment"><span class="avatar">{{ item.initials }}</span>
-          <div><p><strong>{{ item.author }}</strong> <span class="small muted">· {{ item.postedAt | date: 'MMM dd, HH:mm' : 'UTC' }} UTC</span></p><p>{{ item.text }}</p></div></div>
+          <div><p><strong>{{ item.author }}</strong> <span class="small muted">· {{ item.postedAt | localizedDate: 'MMM dd, HH:mm' : 'UTC' }} UTC</span></p><p>{{ item.text }}</p></div></div>
       } @empty {
         <p class="muted">{{ 'quality.tasks.no-comments' | translate }}</p>
       }

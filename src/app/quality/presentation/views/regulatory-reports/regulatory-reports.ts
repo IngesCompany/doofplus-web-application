@@ -1,5 +1,4 @@
 import {Component, computed, inject, signal} from '@angular/core';
-import {DatePipe} from '@angular/common';
 import {TranslatePipe} from '@ngx-translate/core';
 import {PageHeader} from '../../../../shared/presentation/components/page-header/page-header';
 import {QualityStore} from '../../../application/quality.store';
@@ -8,13 +7,14 @@ import {IamStore} from '../../../../iam/application/iam.store';
 import {MatCard} from '@angular/material/card';
 import {MatButton} from '@angular/material/button';
 import {MatTableModule} from '@angular/material/table';
+import {LocalizedDatePipe} from '../../../../shared/presentation/pipes/localized-date-pipe';
 
 /**
  * Regulatory reports: report library, configuration and the evidence completeness of a batch dossier.
  */
 @Component({
   selector: 'app-regulatory-reports',
-  imports: [MatCard, MatButton, MatTableModule, DatePipe, TranslatePipe, PageHeader],
+  imports: [MatCard, MatButton, MatTableModule, LocalizedDatePipe, TranslatePipe, PageHeader],
   templateUrl: './regulatory-reports.html',
   styleUrl: './regulatory-reports.css'
 })

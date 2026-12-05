@@ -56,7 +56,7 @@
               </ng-container>
               <ng-container matColumnDef="c2">
                 <th mat-header-cell *matHeaderCellDef>{{ 'quality.capa.due' | translate }}</th>
-                <td mat-cell *matCellDef="let action">{{ action.dueAt | date: 'MMM dd' }}</td>
+                <td mat-cell *matCellDef="let action">{{ action.dueAt | localizedDate: 'MMM dd' }}</td>
               </ng-container>
               <ng-container matColumnDef="c3">
                 <th mat-header-cell *matHeaderCellDef>{{ 'shell.status' | translate }}</th>
@@ -103,7 +103,7 @@
             {{ 'quality.capa.save-root-cause' | translate }}
           </button>
           <div class="box teal"><strong>{{ 'quality.capa.check' | translate }}
-            · {{ capa.effectivenessCheckAt | date: 'MMM dd' }}</strong>
+            · {{ capa.effectivenessCheckAt | localizedDate: 'MMM dd' }}</strong>
             <p>{{ 'quality.capa.check-text' | translate: { reviewer: capa.reviewer } }}</p></div>
           <div class="box orange"><strong>{{ 'quality.capa.closure-gate' | translate }}</strong>
             <p>{{ 'quality.capa.closure-text' | translate }}</p></div>

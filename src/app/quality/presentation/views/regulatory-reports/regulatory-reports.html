@@ -38,7 +38,7 @@
         <p class="label">{{ 'quality.reports.scope' | translate }}</p><p>{{ report.scope }}</p>
         <p class="label">{{ 'quality.reports.format' | translate }}</p><p>{{ report.format }}</p>
         <p class="label">{{ 'manufacturing.batches.owner' | translate }}</p><p>{{ report.owner }}</p>
-        <p class="label">{{ 'quality.reports.created' | translate }}</p><p>{{ report.createdAt | date: 'MMM dd, yyyy' }}</p>
+        <p class="label">{{ 'quality.reports.created' | translate }}</p><p>{{ report.createdAt | localizedDate: 'MMM dd, yyyy' }}</p>
       </mat-card>
     }
   </div>

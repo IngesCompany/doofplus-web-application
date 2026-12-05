@@ -1,5 +1,4 @@
 import {Component, computed, inject} from '@angular/core';
-import {DatePipe} from '@angular/common';
 import {RouterLink} from '@angular/router';
 import {TranslatePipe} from '@ngx-translate/core';
 import {PageHeader} from '../../../../shared/presentation/components/page-header/page-header';
@@ -9,13 +8,14 @@ import {IamStore} from '../../../../iam/application/iam.store';
 import {MatCard} from '@angular/material/card';
 import {MatButton} from '@angular/material/button';
 import {MatTableModule} from '@angular/material/table';
+import {LocalizedDatePipe} from '../../../../shared/presentation/pipes/localized-date-pipe';
 
 /**
  * QA/QC home: open deviations, CAPA, audits and release queue, the priority queue and upcoming decisions.
  */
 @Component({
   selector: 'app-quality-overview',
-  imports: [MatCard, MatButton, MatTableModule, DatePipe, RouterLink, TranslatePipe, PageHeader],
+  imports: [MatCard, MatButton, MatTableModule, LocalizedDatePipe, RouterLink, TranslatePipe, PageHeader],
   templateUrl: './quality-overview.html',
   styleUrl: './quality-overview.css'
 })

@@ -41,7 +41,7 @@
       <mat-card appearance="outlined" class="panel workflow">
         <h2>{{ 'quality.documents.workflow' | translate }}</h2>
         <ol>
-          <li class="done"><strong>{{ 'quality.documents.step-draft' | translate }}</strong><span>{{ doc.author }} · {{ doc.changedAt | date: 'MMM dd' }}</span></li>
+          <li class="done"><strong>{{ 'quality.documents.step-draft' | translate }}</strong><span>{{ doc.author }} · {{ doc.changedAt | localizedDate: 'MMM dd' }}</span></li>
           <li class="done"><strong>{{ 'quality.documents.step-technical' | translate }}</strong><span>{{ doc.technicalReviewer }}</span></li>
           <li [class.done]="doc.status === 'approved'" [class.current]="doc.status === 'in-review'"><strong>{{ 'quality.documents.step-approval' | translate }}</strong><span>{{ doc.approver }}</span></li>
           <li [class.done]="doc.status === 'approved'"><strong>{{ 'quality.documents.step-publish' | translate }}</strong><span>{{ 'quality.documents.after-signature' | translate }}</span></li>
@@ -66,7 +66,7 @@
   </ng-container>
   <ng-container matColumnDef="c2">
     <th mat-header-cell *matHeaderCellDef>{{ 'quality.documents.date' | translate }}</th>
-    <td mat-cell *matCellDef="let version">{{ version.changedAt | date: 'MMM dd, yyyy' }}</td>
+    <td mat-cell *matCellDef="let version">{{ version.changedAt | localizedDate: 'MMM dd, yyyy' }}</td>
   </ng-container>
   <ng-container matColumnDef="c3">
     <th mat-header-cell *matHeaderCellDef>{{ 'shell.status' | translate }}</th>

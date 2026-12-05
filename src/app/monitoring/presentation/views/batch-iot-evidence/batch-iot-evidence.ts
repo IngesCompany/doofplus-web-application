@@ -1,5 +1,4 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { PageHeader } from '../../../../shared/presentation/components/page-header/page-header';
@@ -10,6 +9,7 @@ import { MatCard } from '@angular/material/card';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatTableModule } from '@angular/material/table';
+import {LocalizedDatePipe} from '../../../../shared/presentation/pipes/localized-date-pipe';
 
 /**
  * IoT evidence of a batch: equipment association, critical variables and the readings captured automatically.
@@ -21,7 +21,7 @@ import { MatTableModule } from '@angular/material/table';
     MatCard,
     MatButton,
     MatIcon,
-    DatePipe,
+    LocalizedDatePipe,
     RouterLink,
     TranslatePipe,
     PageHeader,

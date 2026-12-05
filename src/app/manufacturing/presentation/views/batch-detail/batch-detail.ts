@@ -1,5 +1,5 @@
 import {Component, computed, inject, input} from '@angular/core';
-import {DatePipe, DecimalPipe} from '@angular/common';
+import {DecimalPipe} from '@angular/common';
 import {RouterLink} from '@angular/router';
 import {TranslatePipe} from '@ngx-translate/core';
 import {MatProgressBar} from '@angular/material/progress-bar';
@@ -7,13 +7,14 @@ import {PageHeader} from '../../../../shared/presentation/components/page-header
 import {ManufacturingStore} from '../../../application/manufacturing.store';
 import {MatCard} from '@angular/material/card';
 import {MatButton} from '@angular/material/button';
+import {LocalizedDatePipe} from '../../../../shared/presentation/pipes/localized-date-pipe';
 
 /**
  * Batch detail: material-to-finished-goods genealogy and status history.
  */
 @Component({
   selector: 'app-batch-detail',
-  imports: [MatProgressBar, MatCard, MatButton, DatePipe, DecimalPipe, RouterLink, TranslatePipe, PageHeader],
+  imports: [MatProgressBar, MatCard, MatButton, LocalizedDatePipe, DecimalPipe, RouterLink, TranslatePipe, PageHeader],
   templateUrl: './batch-detail.html',
   styleUrl: './batch-detail.css'
 })

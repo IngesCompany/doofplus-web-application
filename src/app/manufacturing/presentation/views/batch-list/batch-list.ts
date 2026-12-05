@@ -1,5 +1,5 @@
 import {Component, computed, inject, signal} from '@angular/core';
-import {DatePipe, DecimalPipe} from '@angular/common';
+import {DecimalPipe} from '@angular/common';
 import {FormControl, ReactiveFormsModule} from '@angular/forms';
 import {Router, RouterLink} from '@angular/router';
 import {TranslatePipe} from '@ngx-translate/core';
@@ -14,6 +14,7 @@ import {MatInput} from '@angular/material/input';
 import {PageHeader} from '../../../../shared/presentation/components/page-header/page-header';
 import {ManufacturingStore} from '../../../application/manufacturing.store';
 import {BatchForm} from '../batch-form/batch-form';
+import {LocalizedDatePipe} from '../../../../shared/presentation/pipes/localized-date-pipe';
 
 /**
  * Filters of the batch list.
@@ -24,7 +25,7 @@ type BatchFilter = 'all' | 'in-progress' | 'on-hold' | 'released';
   selector: 'app-batch-list',
   standalone: true,
   imports: [
-    DatePipe, DecimalPipe, ReactiveFormsModule, RouterLink, TranslatePipe,
+    LocalizedDatePipe, DecimalPipe, ReactiveFormsModule, RouterLink, TranslatePipe,
     MatCard, MatButton, MatIcon, MatTableModule, MatTabNav, MatTabLink, MatTabNavPanel, MatFormField, MatInput,
     PageHeader
   ],

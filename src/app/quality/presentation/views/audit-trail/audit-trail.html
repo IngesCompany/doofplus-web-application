@@ -27,7 +27,7 @@
     <div class="table-scroll"><table mat-table [dataSource]="visible()" [attr.aria-label]="'quality.trail.log' | translate">
   <ng-container matColumnDef="c0">
     <th mat-header-cell *matHeaderCellDef>UTC</th>
-    <td mat-cell *matCellDef="let event">{{ event.occurredAt | date: 'MMM dd · HH:mm' : 'UTC' }}</td>
+    <td mat-cell *matCellDef="let event">{{ event.occurredAt | localizedDate: 'MMM dd · HH:mm' : 'UTC' }}</td>
   </ng-container>
   <ng-container matColumnDef="c1">
     <th mat-header-cell *matHeaderCellDef>{{ 'quality.trail.actor' | translate }}</th>
@@ -54,7 +54,7 @@
     <div class="columns">
       <mat-card appearance="outlined">
         <div class="card-title row"><div><h2>{{ 'quality.trail.selected' | translate }} · {{ event.event }}</h2><span class="spacer"></span>
-          <p class="small muted">{{ event.eventCode }} · {{ event.occurredAt | date: 'HH:mm' : 'UTC' }} UTC</p></div></div>
+          <p class="small muted">{{ event.eventCode }} · {{ event.occurredAt | localizedDate: 'HH:mm' : 'UTC' }} UTC</p></div></div>
         <div class="table-scroll">
           <table mat-table [dataSource]="[event]" [attr.aria-label]="'quality.trail.selected' | translate">
             <ng-container matColumnDef="field">
@@ -81,7 +81,7 @@
       <mat-card appearance="outlined" class="panel">
         <h2>{{ 'quality.trail.provenance' | translate }}</h2>
         <span class="chip chip-teal">{{ 'quality.trail.immutable' | translate }}</span>
-        <p class="label">{{ 'quality.trail.event-id' | translate }}</p><p>{{ event.eventCode }} · {{ event.occurredAt | date: 'MMM dd, yyyy · HH:mm:ss' : 'UTC' }} UTC</p>
+        <p class="label">{{ 'quality.trail.event-id' | translate }}</p><p>{{ event.eventCode }} · {{ event.occurredAt | localizedDate: 'MMM dd, yyyy · HH:mm:ss' : 'UTC' }} UTC</p>
         <p class="label">{{ 'quality.trail.retention' | translate }}</p><p class="small muted">{{ 'quality.trail.retention-text' | translate }}</p>
       </mat-card>
     </div>

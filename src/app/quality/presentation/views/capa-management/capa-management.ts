@@ -1,5 +1,4 @@
 import {Component, computed, effect, inject, signal} from '@angular/core';
-import {DatePipe} from '@angular/common';
 import {FormControl, ReactiveFormsModule} from '@angular/forms';
 import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 import {MatIcon} from '@angular/material/icon';
@@ -12,6 +11,7 @@ import {MatTableModule} from '@angular/material/table';
 import {MatFormField, MatLabel} from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import {LocalizedDatePipe} from '../../../../shared/presentation/pipes/localized-date-pipe';
 
 /**
  * CAPA plan: actions with owners and due dates, root cause, effectiveness check and the evidence required to route it for approval.
@@ -26,7 +26,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
     MatFormField,
     MatLabel,
     MatInput,
-    DatePipe,
+    LocalizedDatePipe,
     ReactiveFormsModule,
     TranslatePipe,
     PageHeader,

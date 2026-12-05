@@ -84,7 +84,7 @@
               </ng-container>
               <ng-container matColumnDef="c2">
                 <th mat-header-cell *matHeaderCellDef>{{ 'quality.audits.owner-due' | translate }}</th>
-                <td mat-cell *matCellDef="let finding">{{ finding.owner }} · {{ finding.dueAt | date: 'MMM dd' }}</td>
+                <td mat-cell *matCellDef="let finding">{{ finding.owner }} · {{ finding.dueAt | localizedDate: 'MMM dd' }}</td>
               </ng-container>
               <ng-container matColumnDef="c3">
                 <th mat-header-cell *matHeaderCellDef>{{ 'shell.status' | translate }}</th>

@@ -1,5 +1,5 @@
 import {Component, computed, inject, OnInit, signal} from '@angular/core';
-import {CurrencyPipe, DatePipe} from '@angular/common';
+import {CurrencyPipe} from '@angular/common';
 import {TranslatePipe} from '@ngx-translate/core';
 import {MatCard} from '@angular/material/card';
 import {MatButton} from '@angular/material/button';
@@ -11,6 +11,7 @@ import {MatProgressBar} from '@angular/material/progress-bar';
 import {PageHeader} from '../../../../shared/presentation/components/page-header/page-header';
 import {SubscriptionsStore} from '../../../application/subscriptions.store';
 import {IamStore} from '../../../../iam/application/iam.store';
+import {LocalizedDatePipe} from '../../../../shared/presentation/pipes/localized-date-pipe';
 
 /**
  * Administration page with the plan, the payment method, the billing history and the plan change review.
@@ -18,7 +19,7 @@ import {IamStore} from '../../../../iam/application/iam.store';
 @Component({
   selector: 'app-subscription-management',
   imports: [
-    CurrencyPipe, DatePipe, TranslatePipe,
+    CurrencyPipe, LocalizedDatePipe, TranslatePipe,
     MatCard, MatButton, MatIcon, MatTableModule, MatFormField, MatLabel, MatSelect, MatOption, MatProgressBar,
     PageHeader
   ],

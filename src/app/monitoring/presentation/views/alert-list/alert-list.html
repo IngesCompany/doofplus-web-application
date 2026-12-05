@@ -21,7 +21,7 @@
             <td mat-cell *matCellDef="let alert">
               {{ alert.title }}
               @if (alert.acknowledgedAt) {
-                <span class="sub">{{ alert.acknowledgedAt | date: 'MMM dd, HH:mm' : 'UTC' }} UTC · {{ alert.acknowledgedBy }}</span>
+                <span class="sub">{{ alert.acknowledgedAt | localizedDate: 'MMM dd, HH:mm' : 'UTC' }} UTC · {{ alert.acknowledgedBy }}</span>
               }
             </td>
           </ng-container>

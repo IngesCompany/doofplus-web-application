@@ -1,5 +1,4 @@
 import {Component, computed, inject, signal} from '@angular/core';
-import {DatePipe} from '@angular/common';
 import {FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';import {PageHeader} from '../../../../shared/presentation/components/page-header/page-header';
 import {QualityStore} from '../../../application/quality.store';
@@ -10,6 +9,7 @@ import {MatTableModule} from '@angular/material/table';
 import {MatFormField, MatLabel} from '@angular/material/form-field';
 import {MatInput} from '@angular/material/input';
 import {MatOption, MatSelect} from '@angular/material/select';
+import {LocalizedDatePipe} from '../../../../shared/presentation/pipes/localized-date-pipe';
 
 
 /**
@@ -26,7 +26,7 @@ import {MatOption, MatSelect} from '@angular/material/select';
     MatInput,
     MatSelect,
     MatOption,
-    DatePipe,
+    LocalizedDatePipe,
     ReactiveFormsModule,
     TranslatePipe,
     PageHeader,
