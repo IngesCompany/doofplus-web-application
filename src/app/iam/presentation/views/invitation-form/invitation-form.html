@@ -5,7 +5,7 @@
     [subtitle]="'iam.invite.subtitle' | translate"/>
 
   <mat-card appearance="outlined" class="summary">
-    <div><p class="value">{{ store.users().length }}</p><p class="stat-label">{{ 'iam.invite.active-users' | translate }}</p></div>
+    <div><p class="value">{{ store.activeUsers().length }}</p><p class="stat-label">{{ 'iam.invite.active-users' | translate }}</p></div>
     <div><p class="value">@if (userLimit()) { {{ userLimit() }} } @else { <mat-icon>all_inclusive</mat-icon> }</p><p class="stat-label">{{ 'iam.invite.user-limit' | translate }}</p></div>
     <div><p class="value">{{ store.pendingInvitations().length }}</p><p class="stat-label">{{ 'iam.invite.pending' | translate }}</p></div>
   </mat-card>

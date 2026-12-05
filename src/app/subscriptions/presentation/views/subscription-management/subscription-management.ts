@@ -101,7 +101,7 @@ export class SubscriptionManagement implements OnInit {
    */
   protected readonly usersProgress = computed(() => {
     const limit = this.store.currentPlan()?.userLimit;
-    const users = this.iamStore.users().length;
+    const users = this.iamStore.activeUsers().length;
     if (limit) return Math.min(100, users / limit * 100);
     const total = users + this.iamStore.pendingInvitations().length;
     return total ? users / total * 100 : 0;

@@ -16,7 +16,7 @@
       </mat-card>
       <mat-card appearance="outlined" class="stat">
         <p class="stat-label">{{ 'subscriptions.active-users' | translate }}</p>
-        <p class="stat-value">{{ iamStore.users().length }}</p>
+        <p class="stat-value">{{ iamStore.activeUsers().length }}</p>
         <mat-progress-bar mode="determinate" [value]="usersProgress()"/>
         <p class="stat-note">
           @if (store.currentPlan()?.userLimit) {
