@@ -159,11 +159,12 @@ export class SubscriptionsStore {
   };
 
   /**
-   * Retries a declined charge with Niubiz: an approved payment activates or renews the subscription
-   * and becomes a new invoice; a rejected or failed payment shows the reason sent by the platform.
+   * Pays the next period with Niubiz, the first one or a retry after a declined charge: an approved payment
+   * activates a pending subscription or renews an active one and becomes a new invoice; a rejected or failed
+   * payment shows the reason sent by the platform.
    * @param cardToken - Token of the card returned by the Niubiz checkout.
    */
-  retryPayment = (cardToken = 'sandbox-card-token'): void => {
+  pay = (cardToken = 'sandbox-card-token'): void => {
     const subscription = this.subscription();
     if (!subscription) return;
     this.loadingSignal.set(true);
@@ -175,6 +176,26 @@ export class SubscriptionsStore {
       },
       error: err => {
         this.errorSignal.set(this.formatError(err, 'Failed to register the payment'));
+        this.loadingSignal.set(false);
+      }
+    });
+  };
+
+  /**
+   * Cancels the active subscription; the access stays until the end of the paid period.
+   */
+  cancel = (): void => {
+    const subscription = this.subscription();
+    if (!subscription) return;
+    this.loadingSignal.set(true);
+    this.errorSignal.set(null);
+    this.subscriptionsApi.cancelSubscription(subscription.id).subscribe({
+      next: updated => {
+        this.setSubscription(updated);
+        this.loadingSignal.set(false);
+      },
+      error: err => {
+        this.errorSignal.set(this.formatError(err, 'Failed to cancel the subscription'));
         this.loadingSignal.set(false);
       }
     });

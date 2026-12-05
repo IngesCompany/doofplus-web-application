@@ -9,7 +9,10 @@
       <mat-card appearance="outlined" class="stat">
         <p class="stat-label">{{ 'subscriptions.current-plan' | translate }}</p>
         <p class="stat-value">{{ store.currentPlan()?.name }}</p>
-        <span class="chip chip-teal">{{ 'subscriptions.cycle.' + subscription.billingCycle | translate }}</span>
+        <div class="chips">
+          <span class="chip chip-teal">{{ 'subscriptions.cycle.' + subscription.billingCycle | translate }}</span>
+          <span class="chip" [class]="statusChips[subscription.status]">{{ 'subscriptions.status-value.' + subscription.status | translate }}</span>
+        </div>
       </mat-card>
       <mat-card appearance="outlined" class="stat">
         <p class="stat-label">{{ 'subscriptions.active-users' | translate }}</p>
@@ -31,7 +34,11 @@
       <mat-card appearance="outlined" class="stat">
         <p class="stat-label">{{ 'subscriptions.next-invoice' | translate }}</p>
         <p class="stat-value">{{ subscription.nextInvoiceDate | date: 'MMM dd' }}</p>
-        <p class="stat-note">{{ (subscription.autoRenew ? 'subscriptions.auto-renew' : 'subscriptions.no-auto-renew') | translate }}</p>
+        @if (subscription.status === 'expired') {
+          <p class="stat-note">{{ 'subscriptions.expired-title' | translate }}</p>
+        } @else {
+          <p class="stat-note">{{ (subscription.autoRenew ? 'subscriptions.auto-renew' : 'subscriptions.no-auto-renew') | translate }}</p>
+        }
       </mat-card>
     </div>
 
@@ -42,16 +49,43 @@
       </div>
     }
 
-    @if (subscription.paymentState === 'declined') {
+    @if (isCurrent() && subscription.paymentState === 'declined') {
       <div class="alert alert-danger declined-alert" role="alert">
         <mat-icon>warning</mat-icon>
         <div>
           <strong>{{ 'subscriptions.declined-title' | translate }}</strong>
-          <p>{{ 'subscriptions.declined-text' | translate }}</p>
+          <p>{{ (subscription.status === 'active' ? 'subscriptions.declined-text-active' : 'subscriptions.declined-text') | translate }}</p>
         </div>
-        <button mat-flat-button type="button" class="danger" (click)="store.retryPayment()" [disabled]="store.loading()">
+        <button mat-flat-button type="button" class="danger" (click)="store.pay()" [disabled]="store.loading()">
           {{ 'subscriptions.retry' | translate }} →
         </button>
+      </div>
+    } @else if (subscription.status === 'pending') {
+      <div class="alert" role="status">
+        <mat-icon>hourglass_empty</mat-icon>
+        <div>
+          <strong>{{ 'subscriptions.pending-title' | translate }}</strong>
+          <p>{{ 'subscriptions.pending-text' | translate }}</p>
+        </div>
+        <button mat-flat-button type="button" (click)="store.pay()" [disabled]="store.loading()">
+          {{ 'subscriptions.pay' | translate }} →
+        </button>
+      </div>
+    } @else if (subscription.status === 'cancelled') {
+      <div class="alert alert-info" role="status">
+        <mat-icon>event_busy</mat-icon>
+        <div>
+          <strong>{{ 'subscriptions.cancelled-title' | translate }}</strong>
+          <p>{{ 'subscriptions.cancelled-text' | translate: {date: subscription.nextInvoiceDate | date: 'MMM dd, yyyy'} }}</p>
+        </div>
+      </div>
+    } @else if (subscription.status === 'expired') {
+      <div class="alert alert-danger" role="status">
+        <mat-icon>event_busy</mat-icon>
+        <div>
+          <strong>{{ 'subscriptions.expired-title' | translate }}</strong>
+          <p>{{ 'subscriptions.expired-text' | translate: {date: subscription.nextInvoiceDate | date: 'MMM dd, yyyy'} }}</p>
+        </div>
       </div>
     }
 
@@ -92,42 +126,68 @@
 
         <mat-card appearance="outlined" class="panel">
           <h2>{{ 'subscriptions.review' | translate }}</h2>
-          <div class="form-grid">
-            <mat-form-field appearance="outline">
-              <mat-label>{{ 'subscriptions.plan' | translate }}</mat-label>
-              <mat-select [value]="proposedPlan()?.key" (valueChange)="proposedPlanKey.set($event)">
-                @for (plan of store.plans(); track plan.id) {
-                  <mat-option [value]="plan.key">{{ plan.name }}</mat-option>
-                }
-              </mat-select>
-            </mat-form-field>
-            <mat-form-field appearance="outline">
-              <mat-label>{{ 'subscriptions.billing-cycle' | translate }}</mat-label>
-              <mat-select [value]="cycle()" (valueChange)="proposedCycle.set($event)">
-                <mat-option value="monthly">{{ 'subscriptions.cycle.monthly' | translate }}</mat-option>
-                <mat-option value="annual">{{ 'subscriptions.cycle.annual' | translate }}</mat-option>
-              </mat-select>
-            </mat-form-field>
-          </div>
-          @if (hasChange()) {
-            <span class="chip chip-warning proposed">{{ 'subscriptions.proposed-change' | translate }}</span>
-            <dl>
-              <dt>{{ 'subscriptions.current' | translate }}</dt>
-              <dd>{{ store.currentPlan()?.name }} · {{ 'subscriptions.cycle.' + subscription.billingCycle | translate }} · {{ store.currentAmount() | currency: 'USD':'US$':'1.0-0' }}</dd>
-              <dt>{{ 'subscriptions.proposed' | translate }}</dt>
-              <dd><strong>{{ proposedPlan()?.name }} · {{ 'subscriptions.cycle.' + cycle() | translate }} · {{ proposedAmount() | currency: 'USD':'US$':'1.0-0' }}</strong></dd>
-              <dt>{{ 'subscriptions.effective' | translate }}</dt>
-              <dd>{{ subscription.nextInvoiceDate | date: 'MMM dd, yyyy' }} · {{ 'subscriptions.no-charge' | translate }}</dd>
-            </dl>
-            <div class="row">
-              <button mat-flat-button type="button" (click)="confirmChange()" [disabled]="store.loading()">{{ 'subscriptions.confirm' | translate }}</button>
-              <button mat-button type="button" (click)="cancelChange()">{{ 'subscriptions.cancel' | translate }}</button>
-            </div>
+          @if (!isCurrent()) {
+            <p class="muted">{{ 'subscriptions.change-unavailable' | translate }}</p>
           } @else {
-            <p class="muted">{{ 'subscriptions.no-change' | translate }}</p>
+            <div class="form-grid">
+              <mat-form-field appearance="outline">
+                <mat-label>{{ 'subscriptions.plan' | translate }}</mat-label>
+                <mat-select [value]="proposedPlan()?.key" (valueChange)="proposedPlanKey.set($event)">
+                  @for (plan of store.plans(); track plan.id) {
+                    <mat-option [value]="plan.key">{{ plan.name }}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>{{ 'subscriptions.billing-cycle' | translate }}</mat-label>
+                <mat-select [value]="cycle()" (valueChange)="proposedCycle.set($event)">
+                  <mat-option value="monthly">{{ 'subscriptions.cycle.monthly' | translate }}</mat-option>
+                  <mat-option value="annual">{{ 'subscriptions.cycle.annual' | translate }}</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+            @if (hasChange()) {
+              <span class="chip chip-warning proposed">{{ 'subscriptions.proposed-change' | translate }}</span>
+              <dl>
+                <dt>{{ 'subscriptions.current' | translate }}</dt>
+                <dd>{{ store.currentPlan()?.name }} · {{ 'subscriptions.cycle.' + subscription.billingCycle | translate }} · {{ store.currentAmount() | currency: 'USD':'US$':'1.0-0' }}</dd>
+                <dt>{{ 'subscriptions.proposed' | translate }}</dt>
+                <dd><strong>{{ proposedPlan()?.name }} · {{ 'subscriptions.cycle.' + cycle() | translate }} · {{ proposedAmount() | currency: 'USD':'US$':'1.0-0' }}</strong></dd>
+                <dt>{{ 'subscriptions.effective' | translate }}</dt>
+                <dd>{{ subscription.nextInvoiceDate | date: 'MMM dd, yyyy' }} · {{ 'subscriptions.no-charge' | translate }}</dd>
+              </dl>
+              <div class="row">
+                <button mat-flat-button type="button" (click)="confirmChange()" [disabled]="store.loading()">{{ 'subscriptions.confirm' | translate }}</button>
+                <button mat-button type="button" (click)="cancelChange()">{{ 'subscriptions.cancel' | translate }}</button>
+              </div>
+            } @else {
+              <p class="muted">{{ 'subscriptions.no-change' | translate }}</p>
+            }
           }
           <p class="small muted">{{ 'subscriptions.cancellation' | translate }}</p>
         </mat-card>
+
+        @if (subscription.status === 'active') {
+          <mat-card appearance="outlined" class="panel">
+            <h2>{{ 'subscriptions.renewal' | translate }}</h2>
+            <p>{{ 'subscriptions.renewal-text' | translate: {date: subscription.nextInvoiceDate | date: 'MMM dd, yyyy'} }}</p>
+            @if (confirmingCancel()) {
+              <div class="alert alert-danger" role="alert">
+                <mat-icon>warning</mat-icon>
+                <div><p>{{ 'subscriptions.cancel-confirm-text' | translate: {date: subscription.nextInvoiceDate | date: 'MMM dd, yyyy'} }}</p></div>
+              </div>
+              <div class="row">
+                <button mat-flat-button type="button" class="danger" (click)="confirmCancel()" [disabled]="store.loading()">{{ 'subscriptions.cancel-confirm' | translate }}</button>
+                <button mat-button type="button" (click)="confirmingCancel.set(false)">{{ 'subscriptions.back' | translate }}</button>
+              </div>
+            } @else {
+              <div class="row">
+                <button mat-flat-button type="button" (click)="store.pay()" [disabled]="store.loading()">{{ 'subscriptions.pay-next' | translate }}</button>
+                <button mat-stroked-button type="button" (click)="confirmingCancel.set(true)">{{ 'subscriptions.cancel-subscription' | translate }}</button>
+              </div>
+            }
+          </mat-card>
+        }
       </div>
 
       <aside class="stack">

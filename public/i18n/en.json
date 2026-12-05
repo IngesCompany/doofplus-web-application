@@ -390,19 +390,43 @@
     "billing-contact": "Billing contact",
     "states": "Payment states",
     "state-declined": "Declined payment",
-    "state-declined-text": "Niubiz declined the charge. The subscription stays Pending and the reason is shown.",
+    "state-declined-text": "Niubiz declined the charge and the reason is shown; the subscription keeps its status.",
     "state-upgrades": "No silent upgrades",
     "state-upgrades-text": "Only organization admins can confirm plan changes.",
     "state-reminder": "Billing contact",
     "state-reminder-text": "Billing email of the laboratory: {{email}}.",
-    "none": "The organization has no subscription."
+    "none": "The organization has no subscription.",
+    "status-value": {
+      "pending": "Pending payment",
+      "active": "Active",
+      "cancelled": "Cancelled",
+      "expired": "Expired"
+    },
+    "pending-title": "Subscription pending payment",
+    "pending-text": "Pay the first period with Niubiz to activate the workspace.",
+    "pay": "Pay with Niubiz",
+    "declined-text-active": "The card was declined. The subscription stays Active until the end of the paid period.",
+    "cancelled-title": "Subscription cancelled",
+    "cancelled-text": "Access continues until {{date}}; the subscription will not be renewed.",
+    "expired-title": "Subscription expired",
+    "expired-text": "The paid period ended on {{date}} without a renewal payment.",
+    "renewal": "Renewal and cancellation",
+    "renewal-text": "The paid period ends on {{date}}. Pay the next period to renew it.",
+    "pay-next": "Pay next period",
+    "cancel-subscription": "Cancel subscription",
+    "cancel-confirm-text": "Cancel the subscription? Access continues until {{date}} and it will not be renewed.",
+    "cancel-confirm": "Confirm cancellation",
+    "back": "Back",
+    "change-unavailable": "Only a pending or active subscription can change its plan."
   },
   "organizations": {
     "status": {
       "active": "Active",
       "pending": "Pending",
       "pending-verification": "Pending verification",
-      "inactive": "Inactive"
+      "inactive": "Inactive",
+      "cancelled": "Cancelled",
+      "expired": "Expired"
     },
     "facility-type": {
       "manufacturing": "Manufacturing",
