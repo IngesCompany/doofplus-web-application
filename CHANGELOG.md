@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.4.3] - 2026-12-05
+### Fixed
+- Administration overview, subscription and invitation form: the three count the same active users; an invited user that has not created the account yet is no longer counted.
+- Profile and preferences: the area of the profile is shown again, and the language of the preferences follows the EN / ES switch of the top bar.
+- Sign-in and page titles: the two lines of a long title no longer overlap.
+
 ## [3.4.2] - 2026-12-05
 ### Fixed
 - Administration overview: the declined payment alert is shown only for a pending or active subscription, with the text of its status («stays Active until the end of the paid period» for an active one), instead of saying that a cancelled or expired subscription stays Pending.

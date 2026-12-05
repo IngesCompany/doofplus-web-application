@@ -8,7 +8,7 @@
   <mat-card appearance="outlined" class="summary">
     <div>
       <p class="stat-label">{{ 'organizations.overview.active-users' | translate }}</p>
-      <p class="stat-value">{{ activeUsers().length }}</p>
+      <p class="stat-value">{{ iamStore.activeUsers().length }}</p>
       <span class="chip chip-warning">{{ 'organizations.overview.invitations-pending' | translate: {count: iamStore.pendingInvitations().length} }}</span>
     </div>
     <div>
@@ -115,7 +115,7 @@
         <h2>{{ 'organizations.overview.account-health' | translate }}</h2>
         <div class="health ok">
           <strong>{{ 'organizations.overview.plan-active' | translate: {plan: subscriptionsStore.currentPlan()?.name} }}</strong>
-          <span>{{ 'organizations.overview.plan-active-text' | translate: {count: activeUsers().length} }}</span>
+          <span>{{ 'organizations.overview.plan-active-text' | translate: {count: iamStore.activeUsers().length} }}</span>
         </div>
         <div class="health ok">
           <strong>{{ 'organizations.overview.two-factor' | translate }}</strong>

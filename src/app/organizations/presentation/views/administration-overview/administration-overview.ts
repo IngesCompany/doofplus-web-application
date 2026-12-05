@@ -44,11 +44,6 @@ export class AdministrationOverview implements OnInit {
   protected readonly siteColumns = ['site', 'region', 'owner', 'status'];
 
   /**
-   * Users whose account is active.
-   */
-  protected readonly activeUsers = computed(() => this.iamStore.users().filter(user => user.status === 'active'));
-
-  /**
    * Users that need attention first: invited accounts, then the rest.
    */
   protected readonly usersRequiringAttention = computed(() =>
