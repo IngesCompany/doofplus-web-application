@@ -33,7 +33,7 @@
       </mat-card>
       <mat-card appearance="outlined" class="stat">
         <p class="stat-label">{{ 'subscriptions.next-invoice' | translate }}</p>
-        <p class="stat-value">{{ subscription.nextInvoiceDate | date: 'MMM dd' }}</p>
+        <p class="stat-value">{{ subscription.nextInvoiceDate | localizedDate: 'MMM dd' }}</p>
         @if (subscription.status === 'expired') {
           <p class="stat-note">{{ 'subscriptions.expired-title' | translate }}</p>
         } @else {
@@ -76,7 +76,7 @@
         <mat-icon>event_busy</mat-icon>
         <div>
           <strong>{{ 'subscriptions.cancelled-title' | translate }}</strong>
-          <p>{{ 'subscriptions.cancelled-text' | translate: {date: subscription.nextInvoiceDate | date: 'MMM dd, yyyy'} }}</p>
+          <p>{{ 'subscriptions.cancelled-text' | translate: {date: subscription.nextInvoiceDate | localizedDate: 'MMM dd, yyyy'} }}</p>
         </div>
       </div>
     } @else if (subscription.status === 'expired') {
@@ -84,7 +84,7 @@
         <mat-icon>event_busy</mat-icon>
         <div>
           <strong>{{ 'subscriptions.expired-title' | translate }}</strong>
-          <p>{{ 'subscriptions.expired-text' | translate: {date: subscription.nextInvoiceDate | date: 'MMM dd, yyyy'} }}</p>
+          <p>{{ 'subscriptions.expired-text' | translate: {date: subscription.nextInvoiceDate | localizedDate: 'MMM dd, yyyy'} }}</p>
         </div>
       </div>
     }
@@ -101,7 +101,7 @@
               </ng-container>
               <ng-container matColumnDef="issuedAt">
                 <th mat-header-cell *matHeaderCellDef>{{ 'subscriptions.date' | translate }}</th>
-                <td mat-cell *matCellDef="let invoice">{{ invoice.issuedAt | date: 'MMM dd, yyyy' }}</td>
+                <td mat-cell *matCellDef="let invoice">{{ invoice.issuedAt | localizedDate: 'MMM dd, yyyy' }}</td>
               </ng-container>
               <ng-container matColumnDef="amount">
                 <th mat-header-cell *matHeaderCellDef>{{ 'subscriptions.amount-column' | translate }}</th>
@@ -154,7 +154,7 @@
                 <dt>{{ 'subscriptions.proposed' | translate }}</dt>
                 <dd><strong>{{ proposedPlan()?.name }} · {{ 'subscriptions.cycle.' + cycle() | translate }} · {{ proposedAmount() | currency: 'USD':'US$':'1.0-0' }}</strong></dd>
                 <dt>{{ 'subscriptions.effective' | translate }}</dt>
-                <dd>{{ subscription.nextInvoiceDate | date: 'MMM dd, yyyy' }} · {{ 'subscriptions.no-charge' | translate }}</dd>
+                <dd>{{ subscription.nextInvoiceDate | localizedDate: 'MMM dd, yyyy' }} · {{ 'subscriptions.no-charge' | translate }}</dd>
               </dl>
               <div class="row">
                 <button mat-flat-button type="button" (click)="confirmChange()" [disabled]="store.loading()">{{ 'subscriptions.confirm' | translate }}</button>
@@ -170,11 +170,11 @@
         @if (subscription.status === 'active') {
           <mat-card appearance="outlined" class="panel">
             <h2>{{ 'subscriptions.renewal' | translate }}</h2>
-            <p>{{ 'subscriptions.renewal-text' | translate: {date: subscription.nextInvoiceDate | date: 'MMM dd, yyyy'} }}</p>
+            <p>{{ 'subscriptions.renewal-text' | translate: {date: subscription.nextInvoiceDate | localizedDate: 'MMM dd, yyyy'} }}</p>
             @if (confirmingCancel()) {
               <div class="alert alert-danger" role="alert">
                 <mat-icon>warning</mat-icon>
-                <div><p>{{ 'subscriptions.cancel-confirm-text' | translate: {date: subscription.nextInvoiceDate | date: 'MMM dd, yyyy'} }}</p></div>
+                <div><p>{{ 'subscriptions.cancel-confirm-text' | translate: {date: subscription.nextInvoiceDate | localizedDate: 'MMM dd, yyyy'} }}</p></div>
               </div>
               <div class="row">
                 <button mat-flat-button type="button" class="danger" (click)="confirmCancel()" [disabled]="store.loading()">{{ 'subscriptions.cancel-confirm' | translate }}</button>

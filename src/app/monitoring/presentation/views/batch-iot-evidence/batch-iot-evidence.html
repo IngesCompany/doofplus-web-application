@@ -55,7 +55,7 @@
       <table mat-table [dataSource]="evidenceRows()" [attr.aria-label]="'monitoring.evidence.readings' | translate">
         <ng-container matColumnDef="timestamp">
           <th mat-header-cell *matHeaderCellDef>{{ 'monitoring.evidence.timestamp' | translate }}</th>
-          <td mat-cell *matCellDef="let row">{{ row.reading.recordedAt | date: 'MMM dd · HH:mm' : 'UTC' }}</td>
+          <td mat-cell *matCellDef="let row">{{ row.reading.recordedAt | localizedDate: 'MMM dd · HH:mm' : 'UTC' }}</td>
         </ng-container>
         <ng-container matColumnDef="sensor">
           <th mat-header-cell *matHeaderCellDef>{{ 'monitoring.equipment.sensor' | translate }}</th>

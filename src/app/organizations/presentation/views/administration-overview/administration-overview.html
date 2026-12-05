@@ -23,7 +23,7 @@
         <p class="row">
           <span class="chip" [class]="subscription.status === 'active' ? 'chip-success' : 'chip-warning'">{{ 'organizations.status.' + subscription.status | translate }}</span>
           @if (subscription.status === 'active') {
-            <span class="stat-note">{{ 'organizations.overview.renews' | translate }} {{ subscription.nextInvoiceDate | date: 'MMM dd' }}</span>
+            <span class="stat-note">{{ 'organizations.overview.renews' | translate }} {{ subscription.nextInvoiceDate | localizedDate: 'MMM dd' }}</span>
           }
         </p>
       }
@@ -130,7 +130,7 @@
           @for (activity of store.activities(); track activity.id) {
             <li>
               <strong>{{ activity.title }}</strong>
-              <span>{{ activity.actor }} · {{ activity.occurredAt | date: 'MMM dd · HH:mm' : 'UTC' }} UTC</span>
+              <span>{{ activity.actor }} · {{ activity.occurredAt | localizedDate: 'MMM dd · HH:mm' : 'UTC' }} UTC</span>
             </li>
           }
         </ol>

@@ -33,7 +33,7 @@
       <ng-container matColumnDef="c5">
         <th mat-header-cell *matHeaderCellDef>{{ 'monitoring.equipment.next-maintenance' | translate }}</th>
         <td mat-cell *matCellDef="let item" [class.overdue]="item.maintenanceOverdue">
-          {{ item.nextMaintenance | date: 'MMM dd, yyyy' }}
+          {{ item.nextMaintenance | localizedDate: 'MMM dd, yyyy' }}
           @if (item.maintenanceOverdue) {
             <span class="chip chip-dot chip-danger">{{ 'monitoring.equipment.maintenance-overdue' | translate }}</span>
           }
@@ -111,7 +111,7 @@
           <table mat-table [dataSource]="store.calibrations()" [attr.aria-label]="'monitoring.equipment.calibration-history' | translate">
             <ng-container matColumnDef="date">
               <th mat-header-cell *matHeaderCellDef>{{ 'monitoring.equipment.date' | translate }}</th>
-              <td mat-cell *matCellDef="let record">{{ record.calibrationDate | date: 'MMM dd, yyyy' }}</td>
+              <td mat-cell *matCellDef="let record">{{ record.calibrationDate | localizedDate: 'MMM dd, yyyy' }}</td>
             </ng-container>
             <ng-container matColumnDef="certificate">
               <th mat-header-cell *matHeaderCellDef>{{ 'monitoring.equipment.certificate' | translate }}</th>
@@ -123,7 +123,7 @@
             </ng-container>
             <ng-container matColumnDef="nextDate">
               <th mat-header-cell *matHeaderCellDef>{{ 'monitoring.equipment.next-calibration' | translate }}</th>
-              <td mat-cell *matCellDef="let record">{{ record.calibrationDue | date: 'MMM dd, yyyy' }}</td>
+              <td mat-cell *matCellDef="let record">{{ record.calibrationDue | localizedDate: 'MMM dd, yyyy' }}</td>
             </ng-container>
             <tr mat-header-row *matHeaderRowDef="['date', 'certificate', 'performedBy', 'nextDate']"></tr>
             <tr mat-row *matRowDef="let record; columns: ['date', 'certificate', 'performedBy', 'nextDate']"></tr>
@@ -168,7 +168,7 @@
           <table mat-table [dataSource]="store.maintenances()" [attr.aria-label]="'monitoring.equipment.maintenance-history' | translate">
             <ng-container matColumnDef="date">
               <th mat-header-cell *matHeaderCellDef>{{ 'monitoring.equipment.date' | translate }}</th>
-              <td mat-cell *matCellDef="let record">{{ record.maintenanceDate | date: 'MMM dd, yyyy' }}</td>
+              <td mat-cell *matCellDef="let record">{{ record.maintenanceDate | localizedDate: 'MMM dd, yyyy' }}</td>
             </ng-container>
             <ng-container matColumnDef="workOrder">
               <th mat-header-cell *matHeaderCellDef>{{ 'monitoring.equipment.work-order' | translate }}</th>
@@ -180,7 +180,7 @@
             </ng-container>
             <ng-container matColumnDef="nextDate">
               <th mat-header-cell *matHeaderCellDef>{{ 'monitoring.equipment.next-maintenance' | translate }}</th>
-              <td mat-cell *matCellDef="let record">{{ record.nextMaintenance | date: 'MMM dd, yyyy' }}</td>
+              <td mat-cell *matCellDef="let record">{{ record.nextMaintenance | localizedDate: 'MMM dd, yyyy' }}</td>
             </ng-container>
             <tr mat-header-row *matHeaderRowDef="['date', 'workOrder', 'performedBy', 'nextDate']"></tr>
             <tr mat-row *matRowDef="let record; columns: ['date', 'workOrder', 'performedBy', 'nextDate']"></tr>

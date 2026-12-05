@@ -1,5 +1,4 @@
 import {Component, computed, inject, signal} from '@angular/core';
-import {DatePipe} from '@angular/common';
 import {FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {TranslatePipe} from '@ngx-translate/core';
 import {PageHeader} from '../../../../shared/presentation/components/page-header/page-header';
@@ -12,13 +11,14 @@ import {MatTableModule} from '@angular/material/table';
 import {MatFormField, MatLabel} from '@angular/material/form-field';
 import {MatInput} from '@angular/material/input';
 import {MatOption, MatSelect} from '@angular/material/select';
+import {LocalizedDatePipe} from '../../../../shared/presentation/pipes/localized-date-pipe';
 
 /**
  * Tasks and collaboration: task inbox, task assignment and the discussion of a record. Comments are not approvals.
  */
 @Component({
   selector: 'app-task-collaboration',
-  imports: [MatCard, MatButton, MatTableModule, MatFormField, MatLabel, MatInput, MatSelect, MatOption, DatePipe, ReactiveFormsModule, TranslatePipe, PageHeader],
+  imports: [MatCard, MatButton, MatTableModule, MatFormField, MatLabel, MatInput, MatSelect, MatOption, LocalizedDatePipe, ReactiveFormsModule, TranslatePipe, PageHeader],
   templateUrl: './task-collaboration.html',
   styleUrl: './task-collaboration.css'
 })

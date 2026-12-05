@@ -1,5 +1,4 @@
 import {Component, computed, effect, inject, input, signal} from '@angular/core';
-import {DatePipe} from '@angular/common';
 import {TranslatePipe} from '@ngx-translate/core';
 import {MatFormField} from '@angular/material/form-field';
 import {PageHeader} from '../../../../shared/presentation/components/page-header/page-header';
@@ -10,13 +9,14 @@ import {MatButton} from '@angular/material/button';
 import {MatIcon} from '@angular/material/icon';
 import {MatTableModule} from '@angular/material/table';
 import {MatOption, MatSelect} from '@angular/material/select';
+import {LocalizedDatePipe} from '../../../../shared/presentation/pipes/localized-date-pipe';
 
 /**
  * Controlled documents: content of the version in review, approval workflow with separation of duties and version history.
  */
 @Component({
   selector: 'app-document-management',
-  imports: [MatFormField, MatCard, MatButton, MatIcon, MatTableModule, MatSelect, MatOption, DatePipe, TranslatePipe, PageHeader],
+  imports: [MatFormField, MatCard, MatButton, MatIcon, MatTableModule, MatSelect, MatOption, LocalizedDatePipe, TranslatePipe, PageHeader],
   templateUrl: './document-management.html',
   styleUrl: './document-management.css'
 })

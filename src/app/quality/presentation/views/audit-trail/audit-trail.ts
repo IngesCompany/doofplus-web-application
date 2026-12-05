@@ -1,5 +1,4 @@
 import {Component, computed, inject, signal} from '@angular/core';
-import {DatePipe} from '@angular/common';
 import {TranslatePipe} from '@ngx-translate/core';
 import {MatFormField, MatPrefix} from '@angular/material/form-field';
 import {MatInput} from '@angular/material/input';
@@ -10,13 +9,14 @@ import {MatCard} from '@angular/material/card';
 import {MatButton} from '@angular/material/button';
 import {MatTableModule} from '@angular/material/table';
 import {MatOption, MatSelect} from '@angular/material/select';
+import {LocalizedDatePipe} from '../../../../shared/presentation/pipes/localized-date-pipe';
 
 /**
  * Audit trail: attributed record events with before/after values and a controlled CSV export.
  */
 @Component({
   selector: 'app-audit-trail',
-  imports: [MatFormField, MatPrefix, MatInput, MatIcon, MatCard, MatButton, MatTableModule, MatSelect, MatOption, DatePipe, TranslatePipe, PageHeader],
+  imports: [MatFormField, MatPrefix, MatInput, MatIcon, MatCard, MatButton, MatTableModule, MatSelect, MatOption, LocalizedDatePipe, TranslatePipe, PageHeader],
   templateUrl: './audit-trail.html',
   styleUrl: './audit-trail.css'
 })

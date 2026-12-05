@@ -1,5 +1,4 @@
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -11,6 +10,7 @@ import { MatCard } from '@angular/material/card';
 import { MatButton } from '@angular/material/button';
 import { MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
+import {LocalizedDatePipe} from '../../../../shared/presentation/pipes/localized-date-pipe';
 
 /**
  * Sensor detail: telemetry, open alert and its acknowledgment, equipment calibration and response workflow.
@@ -23,7 +23,7 @@ import { MatInput } from '@angular/material/input';
     MatFormField,
     MatLabel,
     MatInput,
-    DatePipe,
+    LocalizedDatePipe,
     ReactiveFormsModule,
     RouterLink,
     TranslatePipe,

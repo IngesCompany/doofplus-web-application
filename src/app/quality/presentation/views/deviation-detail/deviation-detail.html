@@ -139,10 +139,10 @@
         <mat-card appearance="outlined" class="panel">
           <h2>{{ 'quality.deviations.timeline' | translate }}</h2>
           <p><strong>{{ 'quality.deviations.reported' | translate }}</strong> <span
-            class="small muted">{{ dev.reportedBy }} · {{ dev.reportedAt | date: 'MMM dd, HH:mm' : 'UTC' }} UTC</span>
+            class="small muted">{{ dev.reportedBy }} · {{ dev.reportedAt | localizedDate: 'MMM dd, HH:mm' : 'UTC' }} UTC</span>
           </p>
           <p><strong>{{ 'quality.deviations.assessment' | translate }}</strong> <span
-            class="small muted">{{ dev.owner }} · {{ dev.dueAt | date: 'MMM dd, HH:mm' : 'UTC' }} UTC</span></p>
+            class="small muted">{{ dev.owner }} · {{ dev.dueAt | localizedDate: 'MMM dd, HH:mm' : 'UTC' }} UTC</span></p>
           @if (dev.capaCode) {
             <p><strong>{{ 'quality.deviations.capa-linked' | translate }} · {{ dev.capaCode }}</strong></p>
           }

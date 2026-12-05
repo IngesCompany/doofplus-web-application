@@ -112,7 +112,7 @@
             </ng-container>
             <ng-container matColumnDef="c2">
               <th mat-header-cell *matHeaderCellDef>{{ 'manufacturing.receipt.expiry' | translate }}</th>
-              <td mat-cell *matCellDef="let lot">{{ lot.expiryDate | date: 'MMM dd, yyyy' }}</td>
+              <td mat-cell *matCellDef="let lot">{{ lot.expiryDate | localizedDate: 'MMM dd, yyyy' }}</td>
             </ng-container>
             <ng-container matColumnDef="c3">
               <th mat-header-cell *matHeaderCellDef>{{ 'manufacturing.receipt.disposition' | translate }}</th>

@@ -25,7 +25,7 @@
           @if (lastReading(); as last) {
             <p class="current" [class.out]="store.isOutOfRange(last)">
               {{ last.value }} {{ current.unit }} · {{ (store.isOutOfRange(last) ? 'monitoring.out-of-range' : 'monitoring.within-range') | translate }}
-              <span class="muted small">· {{ 'monitoring.detail.last-reading' | translate }} {{ last.recordedAt | date: 'HH:mm' : 'UTC' }} UTC</span>
+              <span class="muted small">· {{ 'monitoring.detail.last-reading' | translate }} {{ last.recordedAt | localizedDate: 'HH:mm' : 'UTC' }} UTC</span>
             </p>
           }
           @if (alert(); as open) {
@@ -40,7 +40,7 @@
             <h2>{{ 'monitoring.detail.acknowledgment' | translate }}</h2>
             @if (open.acknowledgedBy) {
               <p class="label">{{ 'monitoring.detail.acknowledged-by' | translate }}</p>
-              <p>{{ open.acknowledgedBy }} · {{ open.acknowledgedAt | date: 'MMM dd, yyyy · HH:mm' : 'UTC' }} UTC</p>
+              <p>{{ open.acknowledgedBy }} · {{ open.acknowledgedAt | localizedDate: 'MMM dd, yyyy · HH:mm' : 'UTC' }} UTC</p>
             }
             <div class="field"><mat-form-field appearance="outline"><mat-label>{{ 'monitoring.detail.response-note' | translate }}</mat-label><textarea matInput rows="3" [formControl]="note" (input)="saved.set(false)"></textarea>
               <small class="muted">{{ 'monitoring.detail.response-hint' | translate }}</small></mat-form-field></div>
@@ -65,7 +65,7 @@
             <p class="label">{{ 'monitoring.detail.sensor' | translate }} {{ current.code }}</p>
             <p>{{ 'monitoring.type.' + current.type | translate }} · {{ current.unit }} · <span class="mono">{{ current.deviceId }}</span></p>
             <p class="label">{{ 'monitoring.equipment.calibration-due' | translate }}</p>
-            <p>{{ item.calibrationDue | date: 'MMM dd, yyyy' }} <span class="chip" [class]="item.calibrationStatus === 'fit' ? 'chip-success' : 'chip-warning'">{{ 'monitoring.calibration.' + item.calibrationStatus | translate }}</span></p>
+            <p>{{ item.calibrationDue | localizedDate: 'MMM dd, yyyy' }} <span class="chip" [class]="item.calibrationStatus === 'fit' ? 'chip-success' : 'chip-warning'">{{ 'monitoring.calibration.' + item.calibrationStatus | translate }}</span></p>
             <p class="muted">{{ item.certificate }}</p>
             <p class="label">{{ 'monitoring.detail.maintenance-owner' | translate }}</p>
             <p>{{ item.maintenanceOwner }} @if (item.workOrder) { · {{ item.workOrder }} }</p>
