@@ -1,5 +1,5 @@
 import {Component, computed, inject, input} from '@angular/core';
-import {DatePipe, DecimalPipe} from '@angular/common';
+import {DecimalPipe} from '@angular/common';
 import {RouterLink} from '@angular/router';
 import {TranslatePipe} from '@ngx-translate/core';
 import {MatIcon} from '@angular/material/icon';
@@ -10,13 +10,14 @@ import {MatButton} from '@angular/material/button';
 import {MatTableModule} from '@angular/material/table';
 import {MatDialog} from '@angular/material/dialog';
 import {RejectOrderDialog, RejectOrderDialogData} from '../../components/reject-order-dialog/reject-order-dialog';
+import {LocalizedDatePipe} from '../../../../shared/presentation/pipes/localized-date-pipe';
 
 /**
  * Production order: manufacturing execution, effective master formula and order context.
  */
 @Component({
   selector: 'app-order-detail',
-  imports: [MatIcon, MatCard, MatButton, MatTableModule, DatePipe, DecimalPipe, RouterLink, TranslatePipe, PageHeader],
+  imports: [MatIcon, MatCard, MatButton, MatTableModule, LocalizedDatePipe, DecimalPipe, RouterLink, TranslatePipe, PageHeader],
   templateUrl: './order-detail.html',
   styleUrl: './order-detail.css'
 })

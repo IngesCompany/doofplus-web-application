@@ -1,5 +1,4 @@
 import {Component, computed, inject, OnInit} from '@angular/core';
-import {DatePipe} from '@angular/common';
 import {RouterLink} from '@angular/router';
 import {TranslatePipe} from '@ngx-translate/core';
 import {MatCard} from '@angular/material/card';
@@ -10,6 +9,7 @@ import {PageHeader} from '../../../../shared/presentation/components/page-header
 import {OrganizationsStore} from '../../../application/organizations.store';
 import {IamStore} from '../../../../iam/application/iam.store';
 import {SubscriptionsStore} from '../../../../subscriptions/application/subscriptions.store';
+import {LocalizedDatePipe} from '../../../../shared/presentation/pipes/localized-date-pipe';
 
 /**
  * Row of the organization and facility table: the organization first, then its facilities.
@@ -28,7 +28,7 @@ interface SiteRow {
  */
 @Component({
   selector: 'app-administration-overview',
-  imports: [DatePipe, RouterLink, TranslatePipe, MatCard, MatButton, MatIcon, MatTableModule, PageHeader],
+  imports: [LocalizedDatePipe, RouterLink, TranslatePipe, MatCard, MatButton, MatIcon, MatTableModule, PageHeader],
   templateUrl: './administration-overview.html',
   styleUrl: './administration-overview.css'
 })

@@ -1,5 +1,4 @@
 import {Component, computed, inject, signal} from '@angular/core';
-import {DatePipe} from '@angular/common';
 import {FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {TranslatePipe} from '@ngx-translate/core';
 import {BaseForm} from '../../../../shared/presentation/components/base-form/base-form';
@@ -13,13 +12,14 @@ import {MatTableModule} from '@angular/material/table';
 import {MatFormField, MatLabel} from '@angular/material/form-field';
 import {MatInput} from '@angular/material/input';
 import {MatOption, MatSelect} from '@angular/material/select';
+import {LocalizedDatePipe} from '../../../../shared/presentation/pipes/localized-date-pipe';
 
 /**
  * Product catalog, new product form and the master formula of the selected product.
  */
 @Component({
   selector: 'app-product-catalog',
-  imports: [MatIcon, MatCard, MatButton, MatTableModule, MatFormField, MatLabel, MatInput, MatSelect, MatOption, DatePipe, ReactiveFormsModule, TranslatePipe, PageHeader],
+  imports: [MatIcon, MatCard, MatButton, MatTableModule, MatFormField, MatLabel, MatInput, MatSelect, MatOption, LocalizedDatePipe, ReactiveFormsModule, TranslatePipe, PageHeader],
   templateUrl: './product-catalog.html',
   styleUrl: './product-catalog.css'
 })

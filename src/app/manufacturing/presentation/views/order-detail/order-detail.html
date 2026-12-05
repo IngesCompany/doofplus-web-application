@@ -48,7 +48,7 @@
           <mat-card appearance="outlined">
             <div class="card-title row"><div>
                 <h2>{{ 'manufacturing.orders.formula' | translate }} · MFR-{{ mfr.productCode }} {{ mfr.version }}</h2><span class="spacer"></span>
-                <p class="small muted">{{ 'manufacturing.orders.formula-text' | translate }} {{ mfr.approvedAt | date: 'MMM dd, yyyy' }}</p></div>
+                <p class="small muted">{{ 'manufacturing.orders.formula-text' | translate }} {{ mfr.approvedAt | localizedDate: 'MMM dd, yyyy' }}</p></div>
             </div>
             <div class="table-scroll"><table mat-table [dataSource]="items()" [attr.aria-label]="'manufacturing.orders.formula' | translate">
   <ng-container matColumnDef="c0">
@@ -90,9 +90,9 @@
           <p class="label">{{ 'manufacturing.orders.formula' | translate }}</p>
           <p>MFR-{{ po.productCode }} {{ formula()?.version }} · {{ 'manufacturing.formula-status.locked' | translate }}</p>
           <p class="label">{{ 'manufacturing.orders.approved' | translate }}</p>
-          <p>{{ formula()?.approvedAt | date: 'MMM dd, yyyy' }} · {{ formula()?.approvedBy }}</p>
+          <p>{{ formula()?.approvedAt | localizedDate: 'MMM dd, yyyy' }} · {{ formula()?.approvedBy }}</p>
           <p class="label">{{ 'manufacturing.orders.planned-execution' | translate }}</p>
-          <p>{{ po.plannedStart | date: 'MMM dd, HH:mm' : 'UTC' }}–{{ po.plannedEnd | date: 'HH:mm' : 'UTC' }} · {{ po.line }}</p>
+          <p>{{ po.plannedStart | localizedDate: 'MMM dd, HH:mm' : 'UTC' }}–{{ po.plannedEnd | localizedDate: 'HH:mm' : 'UTC' }} · {{ po.line }}</p>
           <a [routerLink]="['/production/batches', po.batchCode]">{{ 'manufacturing.batches.view-genealogy' | translate }} →</a>
         </mat-card>
       </aside>

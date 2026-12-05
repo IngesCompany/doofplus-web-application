@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.4.1] - 2026-12-05
+### Fixed
+- Every date of the Web Application follows the language chosen by the user: in Spanish it shows the Spanish month with the day first (04 ene 2028) instead of «Jan 04, 2028», and it changes as soon as the user switches EN / ES.
+
 ## [3.4.0] - 2026-12-04
 ### Added
 - Subscriptions: the subscription page shows the status of the subscription, pays a pending one with Niubiz, pays the next period or cancels an active one after a confirmation, and explains a cancelled or expired one (US52, US53).

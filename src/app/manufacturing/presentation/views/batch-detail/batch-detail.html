@@ -62,7 +62,7 @@
             @for (event of events(); track event.id) {
               <li [class]="event.tone">
                 <strong>{{ event.title }}</strong>
-                <span>{{ event.occurredAt | date: 'MMM dd, HH:mm' : 'UTC' }} · {{ event.detail }}</span>
+                <span>{{ event.occurredAt | localizedDate: 'MMM dd, HH:mm' : 'UTC' }} · {{ event.detail }}</span>
               </li>
             } @empty {
               <li class="muted">{{ 'manufacturing.detail.no-history' | translate }}</li>

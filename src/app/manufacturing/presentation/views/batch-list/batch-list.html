@@ -84,7 +84,7 @@
               <p>{{ batch.incident }}</p>
             }
             <p class="label">{{ 'manufacturing.batches.last-activity' | translate }}</p>
-            <p>{{ batch.lastActivityAt | date: 'MMM dd, HH:mm' : 'UTC' }} UTC</p>
+            <p>{{ batch.lastActivityAt | localizedDate: 'MMM dd, HH:mm' : 'UTC' }} UTC</p>
             <p class="muted">{{ batch.lastActivity }}</p>
             <a [routerLink]="['/production/batches', batch.code]">{{ 'manufacturing.batches.view-genealogy' | translate }} →</a>
           </mat-card>

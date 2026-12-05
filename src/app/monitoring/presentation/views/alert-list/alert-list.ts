@@ -1,5 +1,4 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { MatCard } from '@angular/material/card';
@@ -8,6 +7,7 @@ import { MatTableModule } from '@angular/material/table';
 import { MatTabLink, MatTabNav, MatTabNavPanel } from '@angular/material/tabs';
 import { PageHeader } from '../../../../shared/presentation/components/page-header/page-header';
 import { MonitoringStore } from '../../../application/monitoring.store';
+import {LocalizedDatePipe} from '../../../../shared/presentation/pipes/localized-date-pipe';
 
 /**
  * Incidents: every IoT alert with its severity, status and linked record.
@@ -15,7 +15,7 @@ import { MonitoringStore } from '../../../application/monitoring.store';
 @Component({
   selector: 'app-alert-list',
   imports: [
-    DatePipe,
+    LocalizedDatePipe,
     RouterLink,
     TranslatePipe,
     MatCard,

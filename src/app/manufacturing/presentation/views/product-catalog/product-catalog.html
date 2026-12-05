@@ -55,7 +55,7 @@
           <h2>{{ 'manufacturing.products.formula-title' | translate: {code: current.productCode, version: current.version} }}</h2><span class="spacer"></span>
           <p class="small muted">
             {{ 'manufacturing.products.formula-text' | translate: {by: current.approvedBy, size: current.batchSize} }}
-            · {{ current.approvedAt | date: 'MMM dd, yyyy' }}
+            · {{ current.approvedAt | localizedDate: 'MMM dd, yyyy' }}
           </p></div>
         <span class="chip chip-dot" [class]="current.status === 'approved' ? 'chip-success' : 'chip-warning'">
           {{ 'manufacturing.formula-status.' + (current.status === 'approved' ? 'locked' : 'draft') | translate }}

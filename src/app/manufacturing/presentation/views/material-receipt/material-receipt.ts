@@ -1,5 +1,4 @@
 import {Component, computed, inject, signal} from '@angular/core';
-import {DatePipe} from '@angular/common';
 import {FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 import {BaseForm} from '../../../../shared/presentation/components/base-form/base-form';
@@ -13,6 +12,7 @@ import {MatTableModule} from '@angular/material/table';
 import {MatFormField, MatLabel} from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import {LocalizedDatePipe} from '../../../../shared/presentation/pipes/localized-date-pipe';
 /**
  * Raw-material receipt: lots in quarantine, receipt form, inspection checklist and disposition.
  */
@@ -26,7 +26,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
     MatFormField,
     MatLabel,
     MatInput,
-    DatePipe,
+    LocalizedDatePipe,
     ReactiveFormsModule,
     TranslatePipe,
     PageHeader,

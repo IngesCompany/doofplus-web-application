@@ -1,5 +1,4 @@
 import {Component, computed, effect, inject, signal} from '@angular/core';
-import {DatePipe} from '@angular/common';
 import {FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {ActivatedRoute, RouterLink} from '@angular/router';
 import {TranslatePipe, TranslateService} from '@ngx-translate/core';
@@ -15,6 +14,7 @@ import {MatInput} from '@angular/material/input';
 import { MatOption, MatSelect } from '@angular/material/select';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Evidence } from '../../../domain/model/evidence.entity';
+import {LocalizedDatePipe} from '../../../../shared/presentation/pipes/localized-date-pipe';
 
 /**
  * Deviation report: investigation and risk assessment (RPN), evidence register, disposition and timeline.
@@ -30,7 +30,7 @@ import { Evidence } from '../../../domain/model/evidence.entity';
     MatInput,
     MatSelect,
     MatOption,
-    DatePipe,
+    LocalizedDatePipe,
     ReactiveFormsModule,
     RouterLink,
     TranslatePipe,

@@ -1,5 +1,5 @@
 import {Component, computed, input} from '@angular/core';
-import {DatePipe} from '@angular/common';
+import {LocalizedDatePipe} from '../../../../shared/presentation/pipes/localized-date-pipe';
 import {Reading} from '../../../domain/model/reading.entity';
 
 /**
@@ -24,7 +24,7 @@ const BOTTOM = 196;
  */
 @Component({
   selector: 'app-telemetry-chart',
-  imports: [DatePipe],
+  imports: [LocalizedDatePipe],
   template: `
     @if (points().length) {
       <svg [attr.viewBox]="'0 0 ' + width + ' ' + height" role="img" [attr.aria-label]="label()">
@@ -41,10 +41,10 @@ const BOTTOM = 196;
           <circle [attr.cx]="point.x" [attr.cy]="point.y" [attr.r]="point.outOfRange ? 5 : 3" [class.alert]="point.outOfRange" class="dot"/>
         }
         @if (peak(); as top) {
-          <text [attr.x]="top.x + 8" [attr.y]="top.y + 4" class="peak">{{ top.reading.value }} {{ unit() }} · {{ top.reading.recordedAt | date: 'HH:mm' : 'UTC' }} UTC</text>
+          <text [attr.x]="top.x + 8" [attr.y]="top.y + 4" class="peak">{{ top.reading.value }} {{ unit() }} · {{ top.reading.recordedAt | localizedDate: 'HH:mm' : 'UTC' }} UTC</text>
         }
         @for (point of axisPoints(); track point.reading.id) {
-          <text [attr.x]="point.x" [attr.y]="height - 4" class="axis" text-anchor="middle">{{ point.reading.recordedAt | date: 'HH:mm' : 'UTC' }}</text>
+          <text [attr.x]="point.x" [attr.y]="height - 4" class="axis" text-anchor="middle">{{ point.reading.recordedAt | localizedDate: 'HH:mm' : 'UTC' }}</text>
         }
       </svg>
     } @else {
